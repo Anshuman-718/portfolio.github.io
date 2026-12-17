@@ -25,7 +25,6 @@
   let lightboxItems = [];
   let lightboxIndex = 0;
   let toastTimer = null;
-  let activeBlobUrls = [];
   let lastFocusedTrigger = null;
 
   /* ---------- Utilities ---------- */
@@ -191,71 +190,6 @@
   wireFilterGroup("[data-exp-filter]", "#experience-timeline .timeline-item", "expFilter", "expCategory");
   wireFilterGroup("[data-proj-filter]", "#projects-grid .project-card", "projFilter", "category");
 
-  /* ---------- OpenCV Video Wiring & Local Fallback ---------- */
-  function wireModalVideoBehavior(container) {
-    const opencvVideo = container.querySelector("#opencv-demo-video");
-    const opencvFallback = container.querySelector("#opencv-video-fallback");
-    const opencvStatus = container.querySelector("#opencv-video-status");
-    const localVideoInput = container.querySelector("#opencv-local-video-input");
-
-    if (!opencvVideo || !opencvFallback) return;
-
-    const sourceEl = opencvVideo.querySelector("source");
-    const showFallback = () => {
-      opencvVideo.hidden = true;
-      opencvFallback.hidden = false;
-      if (opencvStatus) {
-        opencvStatus.textContent = "Awaiting assets/opencv-pcb-detection.mp4 (or preview local file)";
-      }
-    };
-
-    const showPlayer = (labelText) => {
-      opencvVideo.hidden = false;
-      opencvFallback.hidden = true;
-      if (opencvStatus && labelText) {
-        opencvStatus.textContent = labelText;
-      }
-    };
-
-    if (sourceEl) {
-      sourceEl.addEventListener("error", showFallback);
-    }
-    opencvVideo.addEventListener("error", showFallback);
-    opencvVideo.addEventListener("loadedmetadata", () => {
-      showPlayer(opencvStatus ? opencvStatus.textContent : "");
-    });
-
-    if (localVideoInput) {
-      localVideoInput.addEventListener("change", (event) => {
-        const file = event.target.files && event.target.files[0];
-        if (!file) return;
-
-        const objectUrl = URL.createObjectURL(file);
-        activeBlobUrls.push(objectUrl);
-
-        opencvVideo.pause();
-        opencvVideo.removeAttribute("src");
-        opencvVideo.innerHTML = "";
-        opencvVideo.src = objectUrl;
-        showPlayer(`Local Preview: ${file.name}`);
-        opencvVideo.load();
-        opencvVideo.play().catch(() => {});
-        showToast(`Loaded "${file.name}" for OpenCV video preview`);
-      });
-    }
-
-    window.setTimeout(() => {
-      if (
-        opencvVideo.isConnected &&
-        opencvVideo.readyState === 0 &&
-        opencvVideo.networkState === HTMLMediaElement.NETWORK_NO_SOURCE &&
-        !opencvVideo.src.startsWith("blob:")
-      ) {
-        showFallback();
-      }
-    }, 600);
-  }
-
   /* ---------- Project Modal ---------- */
   function releaseModalMedia() {
     if (!modalContent) return;
@@ -264,8 +198,6 @@
       video.removeAttribute("src");
       video.load();
     });
-    activeBlobUrls.forEach((url) => URL.revokeObjectURL(url));
-    activeBlobUrls = [];
   }
 
   function openProject(projectId, scrollToVideo = false, triggerEl = null) {
@@ -275,11 +207,8 @@
     releaseModalMedia();
     lastFocusedTrigger = triggerEl || document.activeElement;
 
-    const fragment = template.content.cloneNode(true);
-    wireModalVideoBehavior(fragment);
-
     modalContent.innerHTML = "";
-    modalContent.appendChild(fragment);
+    modalContent.appendChild(template.content.cloneNode(true));
     modal.hidden = false;
     syncBodyLock();
 

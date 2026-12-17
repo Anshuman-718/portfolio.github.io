@@ -405,77 +405,56 @@
 
         <div class="projects-grid" id="projects-grid">
           <!-- PROJECT 1 (NEW): OpenCV + YOLOv8 PCB Detection & Localization (with Video!) -->
-        
-<article
-  class="project-card is-featured reveal"
-  data-project="opencv-pcb"
-  data-category="vision pcb"
-  tabindex="0"
->
-  <div class="project-media">
-    <img
-      src="./assets/opencv-pcb-combined.jpg"
-      alt="AI-based L298N PCB detection showing bounding boxes for components and pins"
-      loading="lazy"
-    />
-    <div class="project-media-badges">
-      <span class="media-badge badge-emerald">OpenCV + YOLOv8</span>
-      <span class="media-badge badge-video">
-        <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true">
-          <path d="M4 3.5v9l8-4.5-8-4.5Z" />
-        </svg>
-        Includes Video
-      </span>
-    </div>
-  </div>
-
-  <div class="project-body">
-    <div class="project-top-row">
-      <span class="project-category">Computer Vision · Edge AI</span>
-      <span class="project-target">Raspberry Pi 4B</span>
-    </div>
-
-    <h3 class="project-title">
-      PCB Detection &amp; Component Localization (OpenCV)
-    </h3>
-
-    <p class="project-summary">
-      Three-stage automated visual inspection pipeline running Python,
-      OpenCV, YOLOv8, and ONNX Runtime on Raspberry Pi 4 to detect L298N
-      boards, 10 component classes, and 37 terminal/lead contacts.
-    </p>
-
-    <div class="chip-row">
-      <span class="chip">OpenCV</span>
-      <span class="chip">Python</span>
-      <span class="chip">YOLOv8 / ONNX</span>
-      <span class="chip">Raspberry Pi 4</span>
-    </div>
-
-    <div class="project-actions">
-      <button
-        type="button"
-        class="btn btn-sm btn-primary js-open-project"
-        data-project="opencv-pcb"
-      >
-        Inspect Pipeline &amp; Gallery
-      </button>
-
-      <a
-        href="https://drive.google.com/drive/u/0/folders/1Ehn6WMU6Mtxk6oV29WsK00CB3hyLFMz8"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn btn-sm btn-video"
-      >
-        <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
-          <path d="M4 3.5v9l8-4.5-8-4.5Z" />
-        </svg>
-        Watch Demo Video
-      </a>
-    </div>
-  </div>
-</article>
-
+          <article
+            class="project-card is-featured reveal"
+            data-project="opencv-pcb"
+            data-category="vision pcb"
+            tabindex="0"
+          >
+            <div class="project-media">
+              <img
+                src="./assets/opencv-pcb-combined.jpg"
+                alt="AI-based L298N PCB detection showing bounding boxes for components and pins"
+                loading="lazy"
+              />
+              <div class="project-media-badges">
+                <span class="media-badge badge-emerald">OpenCV + YOLOv8</span>
+                <span class="media-badge badge-video">
+                  <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true">
+                    <path d="M4 3.5v9l8-4.5-8-4.5Z" />
+                  </svg>
+                  Includes Video
+                </span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top-row">
+                <span class="project-category">Computer Vision · Edge AI</span>
+                <span class="project-target">Raspberry Pi 4B</span>
+              </div>
+              <h3 class="project-title">PCB Detection &amp; Component Localization (OpenCV)</h3>
+              <p class="project-summary">
+                Three-stage automated visual inspection pipeline running Python, OpenCV, YOLOv8, and ONNX Runtime on Raspberry Pi 4 to detect L298N boards, 10 component classes, and 37 terminal/lead contacts.
+              </p>
+              <div class="chip-row">
+                <span class="chip">OpenCV</span>
+                <span class="chip">Python</span>
+                <span class="chip">YOLOv8 / ONNX</span>
+                <span class="chip">Raspberry Pi 4</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-sm btn-primary js-open-project" data-project="opencv-pcb">
+                  Inspect Pipeline &amp; Gallery
+                </button>
+                <button type="button" class="btn btn-sm btn-video js-open-video" data-project="opencv-pcb">
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+                    <path d="M4 3.5v9l8-4.5-8-4.5Z" />
+                  </svg>
+                  Watch Demo Video
+                </button>
+              </div>
+            </div>
+          </article>
 
           <!-- PROJECT 2: Line Follower Robot PCB -->
           <article
@@ -1054,19 +1033,6 @@
         >
           <source src="./assets/opencv-pcb-detection.mp4" type="video/mp4" />
         </video>
-        <div class="video-fallback-overlay" id="opencv-video-fallback" hidden>
-          <div class="fallback-inner">
-            <span class="badge badge-amber">Video File Slot Ready</span>
-            <h4>Drop Your OpenCV Demo Video Here</h4>
-            <p>
-              Save your recorded OpenCV demo video as <code>assets/opencv-pcb-detection.mp4</code> in the project folder to stream it automatically on load — or preview any local <code>.mp4</code> / <code>.webm</code> file right now below:
-            </p>
-            <label class="btn btn-sm btn-primary file-picker-btn">
-              <input type="file" id="opencv-local-video-input" accept="video/mp4,video/webm,video/*" hidden />
-              Select Local Demo Video (.mp4)
-            </label>
-          </div>
-        </div>
       </div>
     </section>
 
