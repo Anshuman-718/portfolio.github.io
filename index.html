@@ -446,12 +446,17 @@
                 <button type="button" class="btn btn-sm btn-primary js-open-project" data-project="opencv-pcb">
                   Inspect Pipeline &amp; Gallery
                 </button>
-                <button type="button" class="btn btn-sm btn-video js-open-video" data-project="opencv-pcb">
+                <a
+                  href="https://drive.google.com/drive/u/0/folders/1Ehn6WMU6Mtxk6oV29WsK00CB3hyLFMz8"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-sm btn-video"
+                >
                   <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
                     <path d="M4 3.5v9l8-4.5-8-4.5Z" />
                   </svg>
-                  Watch Demo Video
-                </button>
+                  Watch Demo Video ↗
+                </a>
               </div>
             </div>
           </article>
@@ -1020,20 +1025,29 @@
     <section class="modal-video-section" id="modal-video-anchor" aria-label="OpenCV Project Demo Video">
       <div class="modal-section-heading">
         <h3>Project Demo Video (OpenCV Inspection)</h3>
-        <span class="video-status-pill" id="opencv-video-status">assets/opencv-pcb-detection.mp4</span>
+        <span class="video-status-pill">Google Drive Video Demo</span>
       </div>
-      <div class="video-player-card">
-        <video
-          id="opencv-demo-video"
-          class="project-video"
-          controls
-          playsinline
-          preload="metadata"
-          poster="./assets/opencv-pcb-combined.jpg"
-        >
-          <source src="./assets/opencv-pcb-detection.mp4" type="video/mp4" />
-        </video>
-      </div>
+      <a
+        href="https://drive.google.com/drive/u/0/folders/1Ehn6WMU6Mtxk6oV29WsK00CB3hyLFMz8"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="video-drive-card"
+      >
+        <img
+          src="./assets/opencv-pcb-combined.jpg"
+          alt="Preview of OpenCV L298N PCB detection demo video"
+          class="video-drive-thumb"
+        />
+        <div class="video-drive-overlay">
+          <span class="video-play-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+              <path d="M8 5.5v13l11-6.5-11-6.5Z" />
+            </svg>
+          </span>
+          <strong>Watch OpenCV Demo Video on Google Drive ↗</strong>
+          <span>Click anywhere here to open the recorded L298N detection demo video</span>
+        </div>
+      </a>
     </section>
 
     <!-- PIPELINE GALLERY -->
