@@ -1,519 +1,283 @@
-(() => {
-  "use strict";
+(function () {
+  document.getElementById("year").textContent = new Date().getFullYear();
 
-  const EMAIL_ADDRESS = "anshumanmaurya1722@gmail.com";
+  const header = document.querySelector(".header");
+  window.addEventListener(
+    "scroll",
+    () => header?.classList.toggle("scrolled", window.scrollY > 40),
+    { passive: true }
+  );
 
-  const header = document.getElementById("site-header");
-  const scrollProgress = document.getElementById("scroll-progress");
-  const navToggle = document.getElementById("nav-toggle");
-  const mainNav = document.getElementById("main-nav");
-  const navLinks = Array.from(document.querySelectorAll(".nav-link"));
-
-  const modal = document.getElementById("project-modal");
-  const modalContent = document.getElementById("modal-content");
-  const modalClose = document.getElementById("modal-close");
-
-  const lightbox = document.getElementById("lightbox");
-  const lightboxImg = document.getElementById("lightbox-img");
-  const lightboxCaption = document.getElementById("lightbox-caption");
-  const lightboxClose = document.getElementById("lightbox-close");
-  const lightboxPrev = document.getElementById("lightbox-prev");
-  const lightboxNext = document.getElementById("lightbox-next");
-
-  const toast = document.getElementById("toast");
-
-  let lightboxItems = [];
-  let lightboxIndex = 0;
-  let toastTimer = null;
-  let activeBlobUrls = [];
-  let lastFocusedTrigger = null;
-
-  /* ---------- Utilities ---------- */
-  function showToast(message) {
-    if (!toast) return;
-    toast.textContent = message;
-    toast.hidden = false;
-    window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => {
-      toast.hidden = true;
-    }, 2800);
-  }
-
-  async function copyText(text, successMsg) {
+  const urlEl = document.getElementById("portfolio-url");
+  const copyBtn = document.getElementById("copy-link");
+  if (urlEl) urlEl.textContent = window.location.href;
+  copyBtn?.addEventListener("click", async () => {
     try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-      } else {
-        const helper = document.createElement("textarea");
-        helper.value = text;
-        helper.setAttribute("readonly", "");
-        helper.style.position = "fixed";
-        helper.style.opacity = "0";
-        document.body.appendChild(helper);
-        helper.select();
-        document.execCommand("copy");
-        document.body.removeChild(helper);
-      }
-      showToast(successMsg);
+      await navigator.clipboard.writeText(window.location.href);
+      copyBtn.textContent = "Copied!";
+      setTimeout(() => { copyBtn.textContent = "Copy"; }, 2000);
     } catch {
-      showToast("Copy unavailable — please copy manually.");
+      copyBtn.textContent = "Failed";
     }
-  }
+  });
 
-  function syncBodyLock() {
-    const anyOpen = (modal && !modal.hidden) || (lightbox && !lightbox.hidden);
-    document.body.style.overflow = anyOpen ? "hidden" : "";
-  }
-
-  /* ---------- Scroll Progress & Sticky Header ---------- */
-  function updateScrollUI() {
-    const scrollTop = window.scrollY || document.documentElement.scrollTop;
-    const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    const ratio = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-
-    if (scrollProgress) {
-      scrollProgress.style.width = `${ratio}%`;
-    }
-    if (header) {
-      header.classList.toggle("scrolled", scrollTop > 20);
-    }
-  }
-
-  window.addEventListener("scroll", updateScrollUI, { passive: true });
-  updateScrollUI();
-
-  /* ---------- Mobile Navigation ---------- */
-  function closeMobileNav() {
-    if (!navToggle || !mainNav) return;
-    mainNav.classList.remove("is-open");
-    navToggle.setAttribute("aria-expanded", "false");
-  }
-
-  if (navToggle && mainNav) {
-    navToggle.addEventListener("click", () => {
-      const nextState = !mainNav.classList.contains("is-open");
-      mainNav.classList.toggle("is-open", nextState);
-      navToggle.setAttribute("aria-expanded", String(nextState));
+  /* Mobile nav */
+  const navBtn = document.querySelector(".nav-btn");
+  const navLinks = document.getElementById("nav-links");
+  if (navBtn && navLinks) {
+    navBtn.addEventListener("click", () => {
+      const open = navBtn.getAttribute("aria-expanded") === "true";
+      navBtn.setAttribute("aria-expanded", String(!open));
+      navLinks.classList.toggle("open", !open);
     });
-
-    mainNav.addEventListener("click", (event) => {
-      if (event.target.closest("a")) {
-        closeMobileNav();
-      }
-    });
-
-    document.addEventListener("click", (event) => {
-      if (
-        mainNav.classList.contains("is-open") &&
-        !mainNav.contains(event.target) &&
-        !navToggle.contains(event.target)
-      ) {
-        closeMobileNav();
-      }
+    navLinks.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => {
+        navBtn.setAttribute("aria-expanded", "false");
+        navLinks.classList.remove("open");
+      });
     });
   }
 
-  /* ---------- Active Nav Link on Scroll ---------- */
-  const trackedSections = Array.from(document.querySelectorAll("main section[id]"));
-  if ("IntersectionObserver" in window && trackedSections.length > 0) {
-    const navObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const id = entry.target.getAttribute("id");
-          navLinks.forEach((link) => {
-            link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
-          });
-        });
-      },
-      { rootMargin: "-35% 0px -55% 0px", threshold: 0.01 }
-    );
-    trackedSections.forEach((section) => navObserver.observe(section));
-  }
-
-  /* ---------- Scroll Reveal Animations ---------- */
-  const revealNodes = Array.from(document.querySelectorAll(".reveal"));
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  if (reducedMotion || !("IntersectionObserver" in window)) {
-    revealNodes.forEach((node) => node.classList.add("is-visible"));
-  } else {
-    document.documentElement.classList.add("js-reveal");
-
-    const revealInViewport = () => {
-      const vh = window.innerHeight || document.documentElement.clientHeight;
-      revealNodes.forEach((node) => {
-        if (node.classList.contains("is-visible")) return;
-        const rect = node.getBoundingClientRect();
-        if (rect.top < vh * 0.96 && rect.bottom > 0) {
-          node.classList.add("is-visible");
+  /* Scroll reveal */
+  const reveals = document.querySelectorAll(".reveal");
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("visible");
+          io.unobserve(e.target);
         }
       });
-    };
+    },
+    { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
+  );
+  reveals.forEach((el) => io.observe(el));
 
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        });
+  document.querySelectorAll(".reveal-stagger").forEach((el) => io.observe(el));
+
+  /* Scroll progress */
+  const progress = document.getElementById("scroll-progress");
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!progress) return;
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = h > 0 ? `${(window.scrollY / h) * 100}%` : "0%";
+    },
+    { passive: true }
+  );
+
+  /* Cursor glow (desktop) */
+  const glow = document.getElementById("cursor-glow");
+  if (glow && window.matchMedia("(hover: hover)").matches) {
+    document.addEventListener(
+      "mousemove",
+      (e) => {
+        glow.style.left = `${e.clientX}px`;
+        glow.style.top = `${e.clientY}px`;
       },
-      { threshold: 0.05, rootMargin: "0px 0px 40px 0px" }
+      { passive: true }
     );
-    revealNodes.forEach((node) => revealObserver.observe(node));
-    revealInViewport();
   }
 
-  /* ---------- Filter Pills (Experience & Projects) ---------- */
-  function wireFilterGroup(buttonSelector, itemSelector, dataAttr, categoryKey) {
-    const buttons = Array.from(document.querySelectorAll(buttonSelector));
-    const items = Array.from(document.querySelectorAll(itemSelector));
-    if (buttons.length === 0 || items.length === 0) return;
+  /* Project metadata */
+  const PROJECT_META = {
+    "line-follower": {
+      title: "PCB for Line Follower Robot",
+      tag: "Arduino Nano · 8× IR · L293D · EAGLE",
+      tpl: "tpl-line-follower",
+    },
+    "arduino-pcb": {
+      title: "Arduino UNO–Style Controller PCB",
+      tag: "ATmega328 · L293D · 7-Seg · RGB",
+      tpl: "tpl-arduino-pcb",
+    },
+    "smart-home": {
+      title: "IoT-Based Smart Home Automation System",
+      tag: "3× Arduino UNO · HC-05 · C++",
+      tpl: "tpl-smart-home",
+    },
+    cozmoclench: {
+      title: "CozmoClench Bot",
+      tag: "IIT Techfest · Robotics · Gripper",
+      tpl: "tpl-cozmoclench",
+    },
+  };
 
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const filter = btn.dataset[dataAttr] || "all";
-        buttons.forEach((b) => b.classList.toggle("active", b === btn));
+  const modal = document.getElementById("project-modal");
+  const modalBody = document.getElementById("modal-body");
+  const modalTitle = document.getElementById("modal-title");
+  const modalTag = document.getElementById("modal-tag");
 
-        items.forEach((item) => {
-          const categories = (item.dataset[categoryKey] || "").split(/\s+/);
-          const visible = filter === "all" || categories.includes(filter);
-          item.hidden = !visible;
-          if (visible) {
-            item.classList.add("is-visible");
-          }
-        });
-      });
-    });
-  }
+  let activeGallery = null;
+  let galleryIndex = 0;
 
-  wireFilterGroup("[data-exp-filter]", "#experience-timeline .timeline-item", "expFilter", "expCategory");
-  wireFilterGroup("[data-proj-filter]", "#projects-grid .project-card", "projFilter", "category");
+  function openProject(id) {
+    const meta = PROJECT_META[id];
+    const tpl = document.getElementById(meta?.tpl);
+    if (!meta || !tpl || !modal) return;
 
-  /* ---------- OpenCV Video Wiring & Local Fallback ---------- */
-  function wireModalVideoBehavior(container) {
-    const opencvVideo = container.querySelector("#opencv-demo-video");
-    const opencvFallback = container.querySelector("#opencv-video-fallback");
-    const opencvStatus = container.querySelector("#opencv-video-status");
-    const localVideoInput = container.querySelector("#opencv-local-video-input");
+    modalTitle.textContent = meta.title;
+    modalTag.textContent = meta.tag;
+    modalBody.innerHTML = "";
+    modalBody.appendChild(tpl.content.cloneNode(true));
 
-    if (!opencvVideo || !opencvFallback) return;
-
-    const sourceEl = opencvVideo.querySelector("source");
-    const showFallback = () => {
-      opencvVideo.hidden = true;
-      opencvFallback.hidden = false;
-      if (opencvStatus) {
-        opencvStatus.textContent = "Awaiting assets/opencv-pcb-detection.mp4 (or preview local file)";
-      }
-    };
-
-    const showPlayer = (labelText) => {
-      opencvVideo.hidden = false;
-      opencvFallback.hidden = true;
-      if (opencvStatus && labelText) {
-        opencvStatus.textContent = labelText;
-      }
-    };
-
-    if (sourceEl) {
-      sourceEl.addEventListener("error", showFallback);
-    }
-    opencvVideo.addEventListener("error", showFallback);
-    opencvVideo.addEventListener("loadedmetadata", () => {
-      showPlayer(opencvStatus ? opencvStatus.textContent : "");
-    });
-
-    if (localVideoInput) {
-      localVideoInput.addEventListener("change", (event) => {
-        const file = event.target.files && event.target.files[0];
-        if (!file) return;
-
-        const objectUrl = URL.createObjectURL(file);
-        activeBlobUrls.push(objectUrl);
-
-        opencvVideo.pause();
-        opencvVideo.removeAttribute("src");
-        opencvVideo.innerHTML = "";
-        opencvVideo.src = objectUrl;
-        showPlayer(`Local Preview: ${file.name}`);
-        opencvVideo.load();
-        opencvVideo.play().catch(() => {});
-        showToast(`Loaded "${file.name}" for OpenCV video preview`);
-      });
-    }
-
-    window.setTimeout(() => {
-      if (
-        opencvVideo.isConnected &&
-        opencvVideo.readyState === 0 &&
-        opencvVideo.networkState === HTMLMediaElement.NETWORK_NO_SOURCE &&
-        !opencvVideo.src.startsWith("blob:")
-      ) {
-        showFallback();
-      }
-    }, 600);
-  }
-
-  /* ---------- Project Modal ---------- */
-  function releaseModalMedia() {
-    if (!modalContent) return;
-    modalContent.querySelectorAll("video").forEach((video) => {
-      video.pause();
-      video.removeAttribute("src");
-      video.load();
-    });
-    activeBlobUrls.forEach((url) => URL.revokeObjectURL(url));
-    activeBlobUrls = [];
-  }
-
-  function openProject(projectId, scrollToVideo = false, triggerEl = null) {
-    const template = document.getElementById(`tpl-${projectId}`);
-    if (!template || !modal || !modalContent) return;
-
-    releaseModalMedia();
-    lastFocusedTrigger = triggerEl || document.activeElement;
-
-    const fragment = template.content.cloneNode(true);
-    wireModalVideoBehavior(fragment);
-
-    modalContent.innerHTML = "";
-    modalContent.appendChild(fragment);
     modal.hidden = false;
-    syncBodyLock();
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
 
-    const scrollBox = modal.querySelector(".modal-scroll");
-    if (scrollBox) {
-      scrollBox.scrollTop = 0;
-    }
-
-    if (scrollToVideo) {
-      const anchor = modalContent.querySelector("#modal-video-anchor");
-      if (anchor) {
-        window.requestAnimationFrame(() => {
-          anchor.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
-          const videoEl = anchor.querySelector("video");
-          if (videoEl && !videoEl.hidden) {
-            videoEl.play().catch(() => {});
-          }
-        });
-      }
-    }
-    if (modalClose) {
-      modalClose.focus();
-    }
+    initGalleries(modalBody);
   }
 
   function closeProject() {
-    if (!modal || modal.hidden) return;
-    releaseModalMedia();
+    if (!modal) return;
     modal.hidden = true;
-    modalContent.innerHTML = "";
-    syncBodyLock();
-    if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === "function") {
-      lastFocusedTrigger.focus();
-    }
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    modalBody.innerHTML = "";
+    activeGallery = null;
   }
 
-  document.addEventListener("click", (event) => {
-    const videoBtn = event.target.closest(".js-open-video");
-    if (videoBtn) {
-      event.stopPropagation();
-      openProject(videoBtn.dataset.project, true, videoBtn);
-      return;
-    }
+  document.querySelectorAll("[data-open-project]").forEach((btn) => {
+    btn.addEventListener("click", () => openProject(btn.dataset.openProject));
+  });
 
-    const openBtn = event.target.closest(".js-open-project");
-    if (openBtn) {
-      event.stopPropagation();
-      openProject(openBtn.dataset.project, false, openBtn);
-      return;
-    }
+  document.querySelectorAll("[data-close-modal]").forEach((el) => {
+    el.addEventListener("click", closeProject);
+  });
 
-    const card = event.target.closest(".project-card[data-project]");
-    if (card && !event.target.closest("a, button")) {
-      openProject(card.dataset.project, false, card);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (!document.getElementById("lightbox")?.hidden) closeLightbox();
+      else if (!modal?.hidden) closeProject();
     }
   });
 
-  if (modalClose) {
-    modalClose.addEventListener("click", closeProject);
+  /* Galleries */
+  const lightbox = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lightbox-img");
+  const lbCap = document.getElementById("lightbox-cap");
+  const lbClose = document.querySelector(".lightbox-close");
+  const lbPrev = document.querySelector(".lightbox-prev");
+  const lbNext = document.querySelector(".lightbox-next");
+
+  function getThumbs(gallery) {
+    return [...gallery.querySelectorAll(".thumb")];
   }
-  if (modal) {
-    modal.addEventListener("click", (event) => {
-      if (event.target === modal) {
-        closeProject();
-      }
+
+  function setMain(gallery, index) {
+    const thumbs = getThumbs(gallery);
+    const thumb = thumbs[index];
+    if (!thumb) return;
+
+    const img = thumb.querySelector("img");
+    const mainImg = gallery.querySelector(".gallery-main img");
+    const caption = gallery.querySelector(".gallery-caption");
+
+    mainImg.src = img.dataset.full || img.src;
+    if (caption) caption.textContent = img.dataset.caption || "";
+    const zoomBtn = gallery.querySelector(".gallery-zoom");
+    if (zoomBtn) zoomBtn.dataset.index = String(index);
+
+    thumbs.forEach((t, i) => t.classList.toggle("active", i === index));
+    galleryIndex = index;
+    activeGallery = gallery;
+  }
+
+  function initGalleries(root) {
+    root.querySelectorAll(".gallery").forEach((gallery) => {
+      gallery.querySelectorAll(".thumb").forEach((thumb, index) => {
+        thumb.addEventListener("click", () => setMain(gallery, index));
+      });
+      const zoomBtn = gallery.querySelector(".gallery-zoom");
+      zoomBtn?.addEventListener("click", () => {
+        activeGallery = gallery;
+        galleryIndex = parseInt(zoomBtn.dataset.index || "0", 10);
+        openLightbox();
+      });
+      const activeIdx = [...gallery.querySelectorAll(".thumb")].findIndex((t) =>
+        t.classList.contains("active")
+      );
+      setMain(gallery, activeIdx >= 0 ? activeIdx : 0);
     });
   }
 
-  /* ---------- Gallery Switching & Unified Lightbox ---------- */
-  function renderLightboxImage() {
-    if (!lightboxImg || !lightboxCaption || lightboxItems.length === 0) return;
-    const current = lightboxItems[lightboxIndex];
-    lightboxImg.src = current.src;
-    lightboxImg.alt = current.alt;
-    lightboxCaption.textContent = current.caption;
+  function openLightbox() {
+    if (!activeGallery) return;
+    const thumb = getThumbs(activeGallery)[galleryIndex];
+    const img = thumb?.querySelector("img");
+    if (!img || !lightbox) return;
 
-    const multi = lightboxItems.length > 1;
-    if (lightboxPrev) lightboxPrev.hidden = !multi;
-    if (lightboxNext) lightboxNext.hidden = !multi;
-  }
-
-  function openLightbox(items, startIndex = 0) {
-    if (!lightbox || !items.length) return;
-    lightboxItems = items;
-    lightboxIndex = Math.max(0, Math.min(items.length - 1, startIndex));
-    renderLightboxImage();
+    lbImg.src = img.dataset.full || img.src;
+    lbCap.textContent = img.dataset.caption || "";
     lightbox.hidden = false;
-    syncBodyLock();
-    if (lightboxClose) {
-      lightboxClose.focus();
-    }
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
   }
 
   function closeLightbox() {
-    if (!lightbox || lightbox.hidden) return;
+    if (!lightbox) return;
     lightbox.hidden = true;
-    lightboxItems = [];
-    syncBodyLock();
+    lightbox.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = modal?.hidden ? "" : "hidden";
   }
 
-  function stepLightbox(delta) {
-    if (!lightboxItems.length) return;
-    lightboxIndex = (lightboxIndex + delta + lightboxItems.length) % lightboxItems.length;
-    renderLightboxImage();
+  function stepLightbox(dir) {
+    if (!activeGallery) return;
+    const thumbs = getThumbs(activeGallery);
+    galleryIndex = (galleryIndex + dir + thumbs.length) % thumbs.length;
+    setMain(activeGallery, galleryIndex);
+    openLightbox();
   }
 
-  if (modalContent) {
-    modalContent.addEventListener("click", (event) => {
-      const thumb = event.target.closest(".thumb-btn");
-      if (thumb) {
-        const gallerySection = thumb.closest(".modal-gallery-section");
-        if (!gallerySection) return;
-        const mainImg = gallerySection.querySelector(".gallery-main");
-        gallerySection.querySelectorAll(".thumb-btn").forEach((btn) => {
-          btn.classList.toggle("active", btn === thumb);
-        });
-        if (mainImg && thumb.dataset.src) {
-          mainImg.src = thumb.dataset.src;
-          mainImg.dataset.caption = thumb.dataset.caption || "";
-          const thumbPreview = thumb.querySelector("img");
-          if (thumbPreview) mainImg.alt = thumbPreview.alt;
-        }
-        return;
-      }
-
-      const zoomable = event.target.closest(".js-zoomable");
-      if (zoomable) {
-        const gallerySection = zoomable.closest(".modal-gallery-section");
-        const thumbs = gallerySection ? Array.from(gallerySection.querySelectorAll(".thumb-btn")) : [];
-        if (thumbs.length > 0) {
-          const items = thumbs.map((btn) => {
-            const img = btn.querySelector("img");
-            return {
-              src: btn.dataset.src || (img ? img.src : ""),
-              alt: img ? img.alt : "Project view",
-              caption: btn.dataset.caption || ""
-            };
-          });
-          const activeIdx = Math.max(0, thumbs.findIndex((btn) => btn.classList.contains("active")));
-          openLightbox(items, activeIdx);
-        } else {
-          openLightbox(
-            [
-              {
-                src: zoomable.src,
-                alt: zoomable.alt || "Project image",
-                caption: zoomable.dataset.caption || ""
-              }
-            ],
-            0
-          );
-        }
-      }
-    });
-  }
-
-  if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
-  if (lightboxPrev) lightboxPrev.addEventListener("click", () => stepLightbox(-1));
-  if (lightboxNext) lightboxNext.addEventListener("click", () => stepLightbox(1));
-  if (lightbox) {
-    lightbox.addEventListener("click", (event) => {
-      if (event.target === lightbox) {
-        closeLightbox();
-      }
-    });
-  }
-
-  /* ---------- Keyboard Controls (Esc / Arrow Navigation) ---------- */
-  document.addEventListener("keydown", (event) => {
-    if (lightbox && !lightbox.hidden) {
-      if (event.key === "Escape") closeLightbox();
-      else if (event.key === "ArrowLeft") stepLightbox(-1);
-      else if (event.key === "ArrowRight") stepLightbox(1);
-      return;
-    }
-
-    if (modal && !modal.hidden && event.key === "Escape") {
-      closeProject();
-      return;
-    }
-
-    if (mainNav && mainNav.classList.contains("is-open") && event.key === "Escape") {
-      closeMobileNav();
-    }
+  lbClose?.addEventListener("click", closeLightbox);
+  lbPrev?.addEventListener("click", () => stepLightbox(-1));
+  lbNext?.addEventListener("click", () => stepLightbox(1));
+  lightbox?.addEventListener("click", (e) => {
+    if (e.target === lightbox) closeLightbox();
   });
-
-  /* ---------- Contact Actions & Mailto Composer ---------- */
-  const copyEmailBtn = document.getElementById("copy-email-btn");
-  const copyPortfolioBtn = document.getElementById("copy-portfolio-btn");
-  const contactForm = document.getElementById("contact-form");
-  const copyDraftBtn = document.getElementById("copy-draft-btn");
-
-  if (copyEmailBtn) {
-    copyEmailBtn.addEventListener("click", () => {
-      copyText(EMAIL_ADDRESS, `Copied ${EMAIL_ADDRESS}`);
-    });
-  }
-
-  if (copyPortfolioBtn) {
-    copyPortfolioBtn.addEventListener("click", () => {
-      copyText(window.location.href, "Copied portfolio URL to clipboard");
-    });
-  }
-
-  function buildMessagePayload() {
-    const nameInput = document.getElementById("msg-name");
-    const subjectInput = document.getElementById("msg-subject");
-    const bodyInput = document.getElementById("msg-body");
-
-    const name = nameInput ? nameInput.value.trim() : "";
-    const subject = subjectInput ? subjectInput.value.trim() : "";
-    const body = bodyInput ? bodyInput.value.trim() : "";
-
-    return {
-      subject: subject || "Embedded Systems / IoT Inquiry",
-      body: name ? `Hi Anshuman,\n\n${body}\n\n— ${name}` : body
-    };
-  }
-
-  if (contactForm) {
-    contactForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const payload = buildMessagePayload();
-      const mailtoUrl = `mailto:${EMAIL_ADDRESS}?subject=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(payload.body)}`;
-      window.location.href = mailtoUrl;
-      showToast("Opening default email client...");
-    });
-  }
-
-  if (copyDraftBtn) {
-    copyDraftBtn.addEventListener("click", () => {
-      const payload = buildMessagePayload();
-      const formatted = `To: ${EMAIL_ADDRESS}\nSubject: ${payload.subject}\n\n${payload.body}`;
-      copyText(formatted, "Copied email message draft to clipboard");
-    });
-  }
+  document.addEventListener("keydown", (e) => {
+    if (lightbox?.hidden) return;
+    if (e.key === "ArrowLeft") stepLightbox(-1);
+    if (e.key === "ArrowRight") stepLightbox(1);
+  });
 })();
+// ==========================================
+// IMAGE FULLSCREEN ZOOM
+// ==========================================
+document.addEventListener("click", function (e) {
+
+  const image = e.target.closest(".zoomable-image");
+
+  if (!image) return;
+
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxCap = document.getElementById("lightbox-cap");
+
+  lightbox.hidden = false;
+  lightbox.setAttribute("aria-hidden", "false");
+
+  lightboxImg.src = image.src;
+  lightboxCap.textContent = image.alt || "";
+});
+
+// CLOSE LIGHTBOX
+document.querySelector(".lightbox-close")
+?.addEventListener("click", () => {
+
+  const lightbox = document.getElementById("lightbox");
+
+  lightbox.hidden = true;
+  lightbox.setAttribute("aria-hidden", "true");
+});
+
+// CLOSE ON BACKGROUND CLICK
+document.getElementById("lightbox")
+?.addEventListener("click", function (e) {
+
+  if (e.target.id === "lightbox") {
+    this.hidden = true;
+    this.setAttribute("aria-hidden", "true");
+  }
+});
