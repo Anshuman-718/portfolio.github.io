@@ -1680,10 +1680,11 @@ html.js-reveal .reveal:not(.is-visible) {
 @media (max-width: 980px) {
   .hero-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 2.25rem;
+    gap: 2rem;
   }
 
   .hero-profile-card {
+    order: -1;
     max-width: 480px;
     margin-inline: auto;
     width: 100%;
@@ -1760,6 +1761,19 @@ html.js-reveal .reveal:not(.is-visible) {
 @media (max-width: 560px) {
   .container {
     width: min(1180px, calc(100% - 1.5rem));
+  }
+
+  .hero-section {
+    padding: 2rem 0 3.25rem;
+  }
+
+  .profile-avatar-stage {
+    padding: 1.5rem 1.25rem 1.2rem;
+  }
+
+  .avatar-frame {
+    width: 164px;
+    height: 164px;
   }
 
   .btn {
