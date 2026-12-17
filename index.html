@@ -3,511 +3,1307 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Anshuman Maurya — Embedded Systems & IoT Engineer. B.Tech ECE, IIIT Surat. PCB design, firmware, robotics." />
-  <meta property="og:title" content="Anshuman Maurya | Embedded Systems Portfolio" />
-  <meta property="og:description" content="Embedded firmware, custom PCB design, robotics & IoT — IIIT Surat ECE." />
-  <meta property="og:type" content="website" />
-  <title>Anshuman Maurya | Embedded · IoT Engineer</title>
+  <title>Anshuman Maurya — Embedded Systems &amp; IoT Engineer</title>
+  <meta
+    name="description"
+    content="Portfolio of Anshuman Maurya — Embedded Systems & IoT Engineer, B.Tech ECE at IIIT Surat, and Lead at MARC Robotics Club. Custom PCBs, real-time firmware, IoT hardware, and OpenCV edge vision."
+  />
+  <meta name="theme-color" content="#060a10" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23060a10'/%3E%3Crect x='8' y='8' width='16' height='16' rx='3' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3Crect x='13' y='13' width='6' height='6' rx='1' fill='%2322d3ee'/%3E%3C/svg%3E"
+  />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
-  <div class="aurora" aria-hidden="true"><div class="aurora-blob a1"></div><div class="aurora-blob a2"></div><div class="aurora-blob a3"></div></div>
-  <div class="grid-bg" aria-hidden="true"></div>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#about">Skip to main content</a>
 
-  <header class="header" id="top">
-    <nav class="nav container" aria-label="Main">
-      <a class="logo" href="#top"><span class="logo-mark">AM</span><span class="logo-text">Anshuman Maurya</span></a>
-      <button class="nav-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span><span></span></button>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#contact" class="nav-cta">Contact</a></li>
-      </ul>
-    </nav>
+  <!-- Ambient PCB Grid & Scroll Progress -->
+  <div class="pcb-backdrop" aria-hidden="true">
+    <div class="pcb-grid"></div>
+    <div class="pcb-glow pcb-glow-cyan"></div>
+    <div class="pcb-glow pcb-glow-amber"></div>
+  </div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#about" aria-label="Anshuman Maurya Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+            <rect x="7" y="7" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.8" />
+            <rect x="12" y="12" width="8" height="8" rx="1.5" fill="currentColor" opacity="0.25" stroke="currentColor" stroke-width="1.4" />
+            <path d="M12 3v4M20 3v4M12 25v4M20 25v4M3 12h4M3 20h4M25 12h4M25 20h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Anshuman Maurya</span>
+          <span class="brand-tag">EMBEDDED // IOT</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link active">About</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="btn btn-sm btn-primary header-cta">
+          <span class="status-dot" aria-hidden="true"></span>
+          Contact Me
+        </a>
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="main-nav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
   </header>
 
-   <main id="main">
-    <section class="hero">
-  <div class="container hero-split">
-
-    <!-- LEFT SIDE CONTENT -->
-    <div class="hero-content reveal">
-
-      <h1 class="hero-name">
-        I build hardware that <strong>thinks and moves.</strong>
-      </h1>
-
-      <div class="hero-roles" aria-label="Role">
-        <span class="role-chip role-embedded">Embedded Systems Engineer</span>
-        <span class="role-chip role-iot">IoT Engineer</span>
-      </div>
-
-      <p class="hero-tagline" style="font-size:2rem;"></p>
-
-      <p class="hero-lead">
-        B.Tech ECE student at <strong>IIIT Surat</strong> (2028) passionate about 
-        embedded systems, IoT, robotics, and firmware development. 
-        Experienced in building real-world prototypes — from custom PCB design in 
-        EAGLE to embedded programming with ESP32, STM32, Arduino, and Raspberry Pi.
-      </p>
-
-      <div class="hero-pills">
-        <span>Embedded Systems</span>
-        <span>PCB Design</span>
-        <span>IoT &amp; Automation</span>
-        <span>Robotics</span>
-      </div>
-
-      <div class="hero-btns">
-        <a class="btn btn-primary" href="#projects">
-          <span>Explore Projects</span>
-        </a>
-
-        <a class="btn btn-ghost" 
-           href="https://www.linkedin.com/in/anshuman-maurya-b37000324/" 
-           target="_blank" 
-           rel="noopener noreferrer">
-           LinkedIn
-        </a>
-
-        <a class="btn btn-ghost" 
-           href="https://github.com/Anshuman-718" 
-           target="_blank" 
-           rel="noopener noreferrer">
-           GitHub
-        </a>
-      </div>
-
-      <div class="hero-stats">
-        <div class="h-stat">
-          <strong data-count="4">4</strong>
-          <span>Projects</span>
-        </div>
-
-        <div class="h-stat">
-          <strong>7.57</strong>
-          <span>CGPA</span>
-        </div>
-
-        <div class="h-stat">
-          <strong>2+</strong>
-          <span>Years Building</span>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- RIGHT SIDE PROFILE -->
-    <div class="hero-profile">
-      <div class="profile-ring">
-        <img src="assets/Profile.png" alt="Profile Picture" />
-      </div>
-       <h3 class="profile-name">Anshuman Maurya</h3>
-    </div>
-
-  </div>
-
-  <!-- MARQUEE (UNCHANGED) -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>
-        Embedded Systems · IoT Development · Arduino · ESP32 · STM32 · Raspberry Pi · 
-        Embedded C · Python · MQTT · AWS IoT · PCB Design · EAGLE · 
-        Sensor Integration · Servo & Motor Control · PWM · UART · I2C · SPI · 
-        Computer Vision · OpenCV · Robotics · Smart Automation · 
-        Line Follower Robot · Smart Home Systems · Real-Time Projects ·
-      </span>
-
-      <span>
-        Embedded Systems · IoT Development · Arduino · ESP32 · STM32 · Raspberry Pi · 
-        Embedded C · Python · MQTT · AWS IoT · PCB Design · EAGLE · 
-        Sensor Integration · Servo & Motor Control · PWM · UART · I2C · SPI · 
-        Computer Vision · OpenCV · Robotics · Smart Automation · 
-        Line Follower Robot · Smart Home Systems · Real-Time Projects ·
-      </span>
-    </div>
-  </div>
-</section>
-
-     <section id="why-hire-me" class="section section-alt">
-  <div class="container">
-    
-    <header class="section-head reveal">
-      <span class="section-tag">02 — Value</span>
-      <h2>Why Hire Me?</h2>
-    </header>
-
-    <div class="why-grid reveal">
-
-      <div class="why-card">
-        <h3>Hardware + Software Builder</h3>
-        <p>
-          I don’t just code or design circuits — I build complete embedded systems 
-          from PCB to firmware to real-world deployment.
-        </p>
-      </div>
-
-      <div class="why-card">
-        <h3>Real Project Experience</h3>
-        <p>
-          Hands-on experience with ESP32, STM32, Arduino, Raspberry Pi, and 
-          custom PCB design using EAGLE for real robotics and IoT systems.
-        </p>
-      </div>
-
-      <div class="why-card">
-        <h3>Problem Solver Mindset</h3>
-        <p>
-          I focus on debugging, optimization, and making systems reliable under 
-          real constraints like power, noise, and timing.
-        </p>
-      </div>
-
-      <div class="why-card">
-        <h3>Fast Learner & Team Player</h3>
-        <p>
-          Quickly adapt to new hardware/software stacks and collaborate effectively 
-          in technical teams and clubs like MARC IIIT Surat.
-        </p>
-      </div>
-
-    </div>
-  </div>
-</section>
-     
-    <section id="work" class="section section-alt">
+  <main>
+    <!-- SECTION 01: ABOUT ME & HERO -->
+    <section id="about" class="hero-section">
       <div class="container">
-        <header class="section-head reveal"><span class="section-tag">03 — Experience</span><h2>Where I’ve Worked &amp; Led</h2></header>
-        <div class="exp-grid">
-          <article class="exp-card reveal">
-            <div class="exp-top"><span class="exp-date">August 2025 — March 2026</span><span class="exp-badge">Leadership</span></div>
-            <h3>Coordinator — MARC Club</h3>
-            <p class="exp-org">IIIT Surat</p>
-            <ul><li>Coordinated embedded systems and robotics-focused technical activities.</li><li>Mentored junior members and managed team collaboration for projects and events.</li></ul>
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="status-pill">
+              <span class="status-led" aria-hidden="true"></span>
+              <span>Lead · MARC Robotics Club, IIIT Surat (Aug 2026 – Present)</span>
+            </div>
+
+            <div class="section-code">01 // ABOUT_ME</div>
+            <h1 class="hero-title">
+              Embedded Systems &amp; <span class="text-gradient">IoT Engineer</span>
+            </h1>
+            <p class="hero-subtitle">
+              Designing deterministic firmware, custom EAGLE PCBs, and edge computer vision hardware from schematic to deployed prototype.
+            </p>
+            <p class="hero-bio">
+              I'm <strong>Anshuman Maurya</strong>, an Electronics &amp; Communication Engineering undergraduate at
+              <strong>IIIT Surat</strong> (2024–2028) focused on real-time microcontrollers, multi-layer PCB layout, IoT telemetry, and Raspberry Pi edge AI.
+              I previously interned at <strong>Teconico Pvt. Ltd.</strong> debugging embedded firmware and now serve as
+              <strong>Lead of the MARC Robotics Club</strong> at IIIT Surat.
+            </p>
+
+            <div class="hero-cta-group">
+              <a href="#projects" class="btn btn-primary">
+                <span>Explore 5 Hardware Projects</span>
+                <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                  <path d="M4 10h12m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <a href="#experience" class="btn btn-secondary">Experience &amp; Roles</a>
+              <a
+                href="https://github.com/Anshuman-718"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-ghost"
+                aria-label="Anshuman Maurya GitHub Profile"
+              >
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.6 9.6 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
+                </svg>
+                GitHub
+              </a>
+            </div>
+
+            <div class="hero-metrics" aria-label="Key Engineering Metrics">
+              <div class="metric-item">
+                <span class="metric-value" data-count="5" data-decimals="0">5</span>
+                <span class="metric-label">Hardware &amp; CV Projects</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-value" data-count="7.57" data-decimals="2">7.57</span>
+                <span class="metric-label">CGPA · IIIT Surat ECE</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-value">Aug '26</span>
+                <span class="metric-label">MARC Robotics Lead</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-value" data-count="2" data-decimals="0" data-suffix="+">2+</span>
+                <span class="metric-label">Years Building Hardware</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="hero-profile-card" aria-label="Engineer Datasheet Card">
+            <div class="card-topbar">
+              <span class="topbar-dots" aria-hidden="true">
+                <i></i><i></i><i></i>
+              </span>
+              <span class="topbar-title">SYS_PROFILE :: ANSHUMAN_MAURYA</span>
+              <span class="topbar-badge">ACTIVE</span>
+            </div>
+
+            <div class="profile-avatar-stage">
+              <div class="reticle-ring" aria-hidden="true"></div>
+              <div class="avatar-frame">
+                <img
+                  src="./assets/Profile.png"
+                  alt="Portrait of Anshuman Maurya, Embedded Systems and IoT Engineer"
+                  class="profile-photo"
+                  width="320"
+                  height="320"
+                />
+              </div>
+              <div class="pinout-badge pinout-tl">VCC 5V / 3.3V</div>
+              <div class="pinout-badge pinout-br">RPi4 + STM32</div>
+            </div>
+
+            <dl class="spec-sheet">
+              <div class="spec-row">
+                <dt>Current Role</dt>
+                <dd>Lead — MARC Robotics Club</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Institution</dt>
+                <dd>IIIT Surat · B.Tech ECE ('28)</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Industry Exp.</dt>
+                <dd>Teconico Pvt. Ltd. (Intern)</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Core Focus</dt>
+                <dd>PCBs · Firmware · OpenCV Edge AI</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+
+        <!-- Engineering Value / Why Work With Me -->
+        <div class="value-strip">
+          <article class="value-card reveal">
+            <div class="value-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="6" y="6" width="12" height="12" rx="2" />
+                <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Custom PCB Design</h3>
+            <p>
+              End-to-end Autodesk EAGLE schematics, ERC/DRC validation, H-bridge motor drivers, and regulated 7805DT/SS14 power stages tested on real soldered boards.
+            </p>
           </article>
-          <article class="exp-card reveal" style="--delay:0.1s">
-            <div class="exp-top"><span class="exp-date">June 2025 — August 2025</span><span class="exp-badge exp-badge--work">Industry</span></div>
-            <h3>Embedded Systems Engineer</h3>
-            <p class="exp-org">Teconico Pvt. Ltd.</p>
-            <ul><li>Debugged and enhanced embedded firmware, improving system reliability and performance.</li><li>Assisted in testing and remote development of embedded hardware–software systems.</li></ul>
+
+          <article class="value-card reveal">
+            <div class="value-icon value-icon-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 17l6-6-6-6M12 19h8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Real-Time Firmware &amp; IoT</h3>
+            <p>
+              Hands-on Embedded C / C++ firmware across Arduino, ESP32, ESP8266, and STM32 with UART, I2C, SPI, PWM actuation, and Bluetooth/MQTT telemetry.
+            </p>
           </article>
-          <article class="exp-card reveal" style="--delay:0.2s">
-            <div class="exp-top"><span class="exp-date">2024 — 2028</span><span class="exp-badge">Education</span></div>
-            <h3>B.Tech — Electronics &amp; Communication</h3>
-            <p class="exp-org">IIIT Surat</p>
-            <p>Undergraduate program with focus on embedded systems and hardware design.</p>
+
+          <article class="value-card reveal">
+            <div class="value-icon value-icon-emerald" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z" />
+              </svg>
+            </div>
+            <h3>Edge Vision &amp; Club Leadership</h3>
+            <p>
+              Deploying multi-stage OpenCV + YOLOv8 ONNX inspection pipelines on Raspberry Pi 4 while leading engineering teams at MARC Robotics Club, IIIT Surat.
+            </p>
           </article>
         </div>
       </div>
     </section>
 
+    <!-- SECTION 02: EXPERIENCE & EDUCATION -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-code">02 // EXPERIENCE_&_ROLES</span>
+            <h2 class="section-title">Experience, Leadership &amp; Education</h2>
+            <p class="section-desc">
+              Industry firmware engineering, robotics leadership at IIIT Surat, and academic foundations in Electronics &amp; Communication.
+            </p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter experience by category">
+            <button type="button" class="filter-pill active" data-exp-filter="all">All</button>
+            <button type="button" class="filter-pill" data-exp-filter="leadership">Leadership</button>
+            <button type="button" class="filter-pill" data-exp-filter="industry">Internship</button>
+            <button type="button" class="filter-pill" data-exp-filter="education">Education</button>
+          </div>
+        </div>
+
+        <div class="timeline" id="experience-timeline">
+          <!-- NEW: MARC Robotics Club Lead (Aug 2026 - Present) -->
+          <article class="timeline-item is-current reveal" data-exp-category="leadership">
+            <div class="timeline-marker" aria-hidden="true">
+              <span class="marker-core"></span>
+            </div>
+            <div class="timeline-card">
+              <div class="timeline-meta">
+                <div class="timeline-badges">
+                  <span class="badge badge-current">
+                    <span class="status-led" aria-hidden="true"></span>
+                    Current Role
+                  </span>
+                  <span class="badge badge-amber">Leadership</span>
+                </div>
+                <time class="timeline-date">August 2026 — Present</time>
+              </div>
+              <h3 class="timeline-role">Lead — MARC Robotics Club of IIIT Surat</h3>
+              <p class="timeline-org">Modern Automation &amp; Robotics Club (MARC) · IIIT Surat</p>
+              <ul class="timeline-points">
+                <li>Serving as Lead of IIIT Surat's flagship robotics and embedded systems club, setting the technical roadmap across hardware, autonomous robotics, and IoT initiatives.</li>
+                <li>Mentoring undergraduate engineering teams on custom PCB layout, microcontroller interfacing, sensor fusion, and competition robot design.</li>
+                <li>Coordinating club workshops, hardware build sprints, and cross-team technical execution across members.</li>
+              </ul>
+              <div class="chip-row">
+                <span class="chip">Technical Leadership</span>
+                <span class="chip">Robotics Strategy</span>
+                <span class="chip">Hardware Mentorship</span>
+                <span class="chip">IIIT Surat</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Coordinator — MARC Club -->
+          <article class="timeline-item reveal" data-exp-category="leadership">
+            <div class="timeline-marker" aria-hidden="true">
+              <span class="marker-core"></span>
+            </div>
+            <div class="timeline-card">
+              <div class="timeline-meta">
+                <div class="timeline-badges">
+                  <span class="badge badge-amber">Leadership</span>
+                </div>
+                <time class="timeline-date">August 2025 — March 2026</time>
+              </div>
+              <h3 class="timeline-role">Coordinator — MARC Club</h3>
+              <p class="timeline-org">IIIT Surat</p>
+              <ul class="timeline-points">
+                <li>Coordinated embedded systems and robotics-focused technical sessions and hardware builds for MARC Club.</li>
+                <li>Guided junior members on practical Arduino/sensor circuits and managed team collaboration for technical projects and events.</li>
+              </ul>
+              <div class="chip-row">
+                <span class="chip">Event Coordination</span>
+                <span class="chip">Embedded Mentorship</span>
+                <span class="chip">Team Collaboration</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Internship — Teconico Pvt. Ltd. -->
+          <article class="timeline-item reveal" data-exp-category="industry">
+            <div class="timeline-marker" aria-hidden="true">
+              <span class="marker-core"></span>
+            </div>
+            <div class="timeline-card">
+              <div class="timeline-meta">
+                <div class="timeline-badges">
+                  <span class="badge badge-cyan">Industry Internship</span>
+                </div>
+                <time class="timeline-date">June 2025 — August 2025</time>
+              </div>
+              <h3 class="timeline-role">Embedded Systems Engineer (Intern)</h3>
+              <p class="timeline-org">Teconico Pvt. Ltd.</p>
+              <ul class="timeline-points">
+                <li>Debugged and enhanced embedded firmware, measurably improving runtime system reliability and performance.</li>
+                <li>Collaborated on validation testing and remote engineering development of embedded hardware–software systems.</li>
+              </ul>
+              <div class="chip-row">
+                <span class="chip">Embedded C / C++</span>
+                <span class="chip">Firmware Debugging</span>
+                <span class="chip">Hardware-Software Testing</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Education — IIIT Surat -->
+          <article class="timeline-item reveal" data-exp-category="education">
+            <div class="timeline-marker" aria-hidden="true">
+              <span class="marker-core"></span>
+            </div>
+            <div class="timeline-card">
+              <div class="timeline-meta">
+                <div class="timeline-badges">
+                  <span class="badge badge-neutral">Education</span>
+                </div>
+                <time class="timeline-date">2024 — 2028</time>
+              </div>
+              <h3 class="timeline-role">B.Tech — Electronics &amp; Communication Engineering</h3>
+              <p class="timeline-org">Indian Institute of Information Technology (IIIT) Surat · CGPA: 7.57</p>
+              <ul class="timeline-points">
+                <li>Undergraduate ECE coursework focused on embedded architectures, digital electronics, microprocessor systems, and communication protocols.</li>
+              </ul>
+              <div class="chip-row">
+                <span class="chip">CGPA: 7.57</span>
+                <span class="chip">Embedded Systems</span>
+                <span class="chip">Digital Hardware</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: PROJECTS -->
     <section id="projects" class="section">
       <div class="container">
-        <header class="section-head reveal">
-          <span class="section-tag">04 — Projects</span>
-          <h2>Hardware I’ve Designed &amp; Built</h2>
-          <p>Tap a card to open full project details, schematics &amp; galleries.</p>
-        </header>
+        <div class="section-header reveal">
+          <div>
+            <span class="section-code">03 // HARDWARE_&_VISION_PROJECTS</span>
+            <h2 class="section-title">Featured Engineering Projects</h2>
+            <p class="section-desc">
+              Production PCBs, edge computer vision inspection on Raspberry Pi, distributed IoT automation, and competition robotics — click any project to inspect schematics, detection stages, and video demos.
+            </p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter projects by domain">
+            <button type="button" class="filter-pill active" data-proj-filter="all">All (5)</button>
+            <button type="button" class="filter-pill" data-proj-filter="vision">OpenCV &amp; Vision</button>
+            <button type="button" class="filter-pill" data-proj-filter="pcb">PCB &amp; Hardware</button>
+            <button type="button" class="filter-pill" data-proj-filter="iot">IoT &amp; Robotics</button>
+          </div>
+        </div>
 
-        <div class="project-grid reveal-stagger">
-          <button type="button" class="project-card project-card--featured" data-open-project="line-follower">
-            <span class="card-num">01</span>
-            <div class="card-media">
-              <img src="assets/LineFollower.png" alt="" loading="lazy" />
-              <div class="card-media-overlay"></div>
+        <div class="projects-grid" id="projects-grid">
+          <!-- PROJECT 1 (NEW): OpenCV + YOLOv8 PCB Detection & Localization (with Video!) -->
+          <article
+            class="project-card is-featured reveal"
+            data-project="opencv-pcb"
+            data-category="vision pcb"
+          >
+            <div class="project-media">
+              <img
+                src="./assets/opencv-pcb-combined.jpg"
+                alt="AI-based L298N PCB detection showing bounding boxes for components and pins"
+                loading="lazy"
+              />
+              <div class="project-media-badges">
+                <span class="media-badge badge-emerald">OpenCV + YOLOv8</span>
+                <span class="media-badge badge-video">
+                  <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true">
+                    <path d="M4 3.5v9l8-4.5-8-4.5Z" />
+                  </svg>
+                  Includes Video
+                </span>
+              </div>
             </div>
-            <div class="project-card-body">
-              <div class="tags"><span>PCB</span><span>8× IR</span><span>EAGLE</span></div>
-              <h3>Line Follower Robot PCB</h3>
-              <p>Custom T-shaped board · IR arc · L293D driver</p>
-              <span class="card-cta">Open project <span class="arrow">→</span></span>
+            <div class="project-body">
+              <div class="project-top-row">
+                <span class="project-category">Computer Vision · Edge AI</span>
+                <span class="project-target">Raspberry Pi 4B</span>
+              </div>
+              <h3 class="project-title">PCB Detection &amp; Component Localization (OpenCV)</h3>
+              <p class="project-summary">
+                Three-stage automated visual inspection pipeline running Python, OpenCV, YOLOv8, and ONNX Runtime on Raspberry Pi 4 to detect L298N boards, 10 component classes, and 37 terminal/lead contacts.
+              </p>
+              <div class="chip-row">
+                <span class="chip">OpenCV</span>
+                <span class="chip">Python</span>
+                <span class="chip">YOLOv8 / ONNX</span>
+                <span class="chip">Raspberry Pi 4</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-sm btn-primary js-open-project" data-project="opencv-pcb">
+                  Inspect Pipeline &amp; Gallery
+                </button>
+                <button type="button" class="btn btn-sm btn-video js-open-video" data-project="opencv-pcb">
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+                    <path d="M4 3.5v9l8-4.5-8-4.5Z" />
+                  </svg>
+                  Watch Demo Video
+                </button>
+              </div>
             </div>
-          </button>
+          </article>
 
-          <button type="button" class="project-card" data-open-project="arduino-pcb">
-            <span class="card-num">02</span>
-            <div class="card-media">
-              <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80" alt="" loading="lazy" />
-              <div class="card-media-overlay"></div>
+          <!-- PROJECT 2: Line Follower Robot PCB -->
+          <article
+            class="project-card reveal"
+            data-project="line-follower"
+            data-category="pcb iot"
+          >
+            <div class="project-media">
+              <img
+                src="./assets/LineFollower.png"
+                alt="Dual-layer custom Line Follower Robot PCB with IR sensor array"
+                loading="lazy"
+              />
+              <div class="project-media-badges">
+                <span class="media-badge badge-amber">Custom PCB</span>
+              </div>
             </div>
-            <div class="project-card-body">
-              <div class="tags"><span>ATmega328</span><span>Motors</span></div>
-              <h3>Arduino-Style Controller PCB</h3>
-              <p>UNO-inspired embedded controller</p>
-              <span class="card-cta">Open project <span class="arrow">→</span></span>
+            <div class="project-body">
+              <div class="project-top-row">
+                <span class="project-category">PCB &amp; Embedded Control</span>
+                <span class="project-target">16 MHz ATmega328</span>
+              </div>
+              <h3 class="project-title">Line Follower Robot PCB</h3>
+              <p class="project-summary">
+                Custom T-shaped EAGLE PCB integrating an ATmega328-AU / Arduino Nano controller, curved 8× TCRT5000 IR sensor array, L293D H-bridge driver, and 7805DT + SS14 power protection.
+              </p>
+              <div class="chip-row">
+                <span class="chip">Autodesk EAGLE</span>
+                <span class="chip">TCRT5000 ×8</span>
+                <span class="chip">L293D</span>
+                <span class="chip">ATmega328-AU</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-sm btn-secondary js-open-project" data-project="line-follower">
+                  Inspect Schematics &amp; PCB (7 Views)
+                </button>
+              </div>
             </div>
-          </button>
+          </article>
 
-          <button type="button" class="project-card" data-open-project="smart-home">
-            <span class="card-num">03</span>
-            <div class="card-media">
-              <img src="assets/SmartHome.png" alt="" loading="lazy" />
-              <div class="card-media-overlay"></div>
+          <!-- PROJECT 3: Smart Home Automation System (with Video!) -->
+          <article
+            class="project-card reveal"
+            data-project="smart-home"
+            data-category="iot"
+          >
+            <div class="project-media">
+              <img
+                src="./assets/SmartHome.png"
+                alt="Smart Home Automation distributed embedded hardware and app interface"
+                loading="lazy"
+              />
+              <div class="project-media-badges">
+                <span class="media-badge badge-cyan">IoT Hardware</span>
+                <span class="media-badge badge-video">
+                  <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true">
+                    <path d="M4 3.5v9l8-4.5-8-4.5Z" />
+                  </svg>
+                  Includes Video
+                </span>
+              </div>
             </div>
-            <div class="project-card-body">
-              <div class="tags"><span>HC-05</span><span>IoT</span></div>
-              <h3>Smart Home Automation</h3>
-              <p>3-node Bluetooth automation</p>
-              <span class="card-cta">Open project <span class="arrow">→</span></span>
+            <div class="project-body">
+              <div class="project-top-row">
+                <span class="project-category">IoT &amp; Home Automation</span>
+                <span class="project-target">3× Arduino UNO</span>
+              </div>
+              <h3 class="project-title">Smart Home Automation System</h3>
+              <p class="project-summary">
+                Multi-node smart home prototype using three coordinated Arduino UNO controllers, HC-05 Bluetooth wireless control, servo actuation, IR presence detection, and DHT11 climate sensing.
+              </p>
+              <div class="chip-row">
+                <span class="chip">Arduino UNO ×3</span>
+                <span class="chip">HC-05 Bluetooth</span>
+                <span class="chip">DHT11 &amp; IR</span>
+                <span class="chip">Servo Control</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-sm btn-secondary js-open-project" data-project="smart-home">
+                  Inspect System
+                </button>
+                <button type="button" class="btn btn-sm btn-video js-open-video" data-project="smart-home">
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+                    <path d="M4 3.5v9l8-4.5-8-4.5Z" />
+                  </svg>
+                  Watch Demo Video
+                </button>
+              </div>
             </div>
-          </button>
+          </article>
 
-          <button type="button" class="project-card" data-open-project="cozmoclench">
-            <span class="card-num">04</span>
-            <div class="card-media">
-              <img src="assets/RobotPick.png" alt="" loading="lazy" />
-              <div class="card-media-overlay"></div>
+          <!-- PROJECT 4: Arduino UNO-Style Controller PCB (Fixed real PCB artwork thumbnail!) -->
+          <article
+            class="project-card reveal"
+            data-project="arduino-pcb"
+            data-category="pcb"
+          >
+            <div class="project-media">
+              <img
+                src="./assets/arduino-pcb-layout.png"
+                alt="Custom Arduino UNO-Style Controller PCB layout routed in Autodesk EAGLE"
+                loading="lazy"
+              />
+              <div class="project-media-badges">
+                <span class="media-badge badge-amber">Controller PCB</span>
+              </div>
             </div>
-            <div class="project-card-body">
-              <div class="tags"><span>Techfest</span><span>Gripper</span></div>
-              <h3>CozmoClench Bot</h3>
-              <p>Competition pick-and-place robot</p>
-              <span class="card-cta">Open project <span class="arrow">→</span></span>
+            <div class="project-body">
+              <div class="project-top-row">
+                <span class="project-category">Custom Board Layout</span>
+                <span class="project-target">ISP + L293D</span>
+              </div>
+              <h3 class="project-title">Arduino UNO–Style Controller PCB</h3>
+              <p class="project-summary">
+                Custom embedded controller board built around a 16 MHz ATmega328-AU with ISP programming header, L293D dual DC motor driver, CD4511BE 7-segment decoder, RGB LED, and 7805DT regulator.
+              </p>
+              <div class="chip-row">
+                <span class="chip">Autodesk EAGLE</span>
+                <span class="chip">ATmega328-AU</span>
+                <span class="chip">CD4511BE</span>
+                <span class="chip">7805DT + SS14</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-sm btn-secondary js-open-project" data-project="arduino-pcb">
+                  Inspect Layers &amp; Gerber (6 Views)
+                </button>
+              </div>
             </div>
-          </button>
+          </article>
+
+          <!-- PROJECT 5: CozmoClench Pick-and-Place Robot -->
+          <article
+            class="project-card reveal"
+            data-project="cozmoclench"
+            data-category="iot"
+          >
+            <div class="project-media">
+              <img
+                src="./assets/RobotPick.png"
+                alt="CozmoClench Pick-and-Place wired competition robot render"
+                loading="lazy"
+              />
+              <div class="project-media-badges">
+                <span class="media-badge badge-neutral">IITB Techfest</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top-row">
+                <span class="project-category">Competition Robotics</span>
+                <span class="project-target">IIT Gandhinagar</span>
+              </div>
+              <h3 class="project-title">CozmoClench Pick-and-Place Robot</h3>
+              <p class="project-summary">
+                Competition wired pick-and-place robot engineered for the CozmoClench event (IIT Bombay Techfest zonal at IIT Gandhinagar) featuring high-torque motor drive and mechanical gripper control.
+              </p>
+              <div class="chip-row">
+                <span class="chip">Robotics Mechanics</span>
+                <span class="chip">Motor Control</span>
+                <span class="chip">Switch Box Drive</span>
+                <span class="chip">Mechatronics</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-sm btn-secondary js-open-project" data-project="cozmoclench">
+                  Inspect Build Photos (2 Views)
+                </button>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="skills" class="section section-alt">
+    <!-- SECTION 04: SKILLS -->
+    <section id="skills" class="section">
       <div class="container">
-        <header class="section-head reveal">
-          <span class="section-tag">05 — Skills</span>
-          <h2>Technical Toolkit</h2>
-          <p>Platforms &amp; tools I use to build embedded systems.</p>
-        </header>
+        <div class="section-header reveal">
+          <div>
+            <span class="section-code">04 // TECHNICAL_STACK</span>
+            <h2 class="section-title">Skills &amp; Engineering Toolbox</h2>
+            <p class="section-desc">
+              Languages, microcontrollers, hardware design software, edge computer vision frameworks, and communication buses I build with.
+            </p>
+          </div>
+        </div>
 
-        <div class="skills-showcase reveal">
-          <div class="skill-row">
-            <p class="skill-row-label">Languages</p>
-            <div class="logo-strip">
-              <div class="logo-item" title="C"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="C" /></div>
-              <div class="logo-item" title="C++"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++" /></div>
-              <div class="logo-item" title="Python"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" /></div>
-              <div class="logo-item logo-item--light" title="Embedded C"><img src="assets/embedded-c.png" alt="Embedded C" /></div>
+        <div class="skills-grid">
+          <div class="skill-domain-card reveal">
+            <div class="domain-header">
+              <span class="domain-index">01</span>
+              <h3>Firmware &amp; Programming</h3>
+            </div>
+            <div class="skill-items">
+              <div class="skill-badge-item">
+                <img src="./assets/embedded-c.png" alt="Embedded C" class="skill-asset-icon" loading="lazy" />
+                <div>
+                  <strong>Embedded C</strong>
+                  <span>Bare-metal / MCU registers</span>
+                </div>
+              </div>
+              <div class="skill-badge-item">
+                <span class="skill-mono-icon">C</span>
+                <div>
+                  <strong>C</strong>
+                  <span>Firmware &amp; low-level control</span>
+                </div>
+              </div>
+              <div class="skill-badge-item">
+                <span class="skill-mono-icon">C++</span>
+                <div>
+                  <strong>C++</strong>
+                  <span>Arduino &amp; OO robotics</span>
+                </div>
+              </div>
+              <div class="skill-badge-item">
+                <span class="skill-mono-icon">Py</span>
+                <div>
+                  <strong>Python</strong>
+                  <span>OpenCV, ONNX &amp; RPi automation</span>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="skill-row">
-            <p class="skill-row-label">Microcontrollers &amp; Boards</p>
-            <div class="logo-strip">
-              <div class="logo-item" title="Arduino UNO"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/arduino/arduino-original-wordmark.svg" alt="Arduino" /></div>
-              <div class="logo-item" title="ESP32"><img src="https://cdn.simpleicons.org/espressif/FFFFFF" alt="ESP32" /></div>
-              <div class="logo-item" title="STM32"><img src="https://cdn.simpleicons.org/stmicroelectronics/FFFFFF" alt="STM32" /></div>
-              <div class="logo-item" title="Raspberry Pi 4"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/raspberrypi/raspberrypi-original.svg" alt="Raspberry Pi" /></div>
-              <div class="logo-item" title="ESP8266 (D1-Mini)"><img src="assets/esp8266.png" alt="ESP8266" /></div>
+
+          <div class="skill-domain-card reveal">
+            <div class="domain-header">
+              <span class="domain-index">02</span>
+              <h3>Microcontrollers &amp; Edge Boards</h3>
+            </div>
+            <div class="skill-items">
+              <div class="skill-badge-item">
+                <span class="skill-mono-icon">UNO</span>
+                <div>
+                  <strong>Arduino UNO / Nano</strong>
+                  <span>ATmega328P / ATmega328-AU</span>
+                </div>
+              </div>
+              <div class="skill-badge-item">
+                <span class="skill-mono-icon">E32</span>
+                <div>
+                  <strong>ESP32</strong>
+                  <span>Dual-core Wi-Fi / BLE IoT</span>
+                </div>
+              </div>
+              <div class="skill-badge-item">
+                <img src="./assets/esp8266.png" alt="ESP8266 module" class="skill-asset-icon" loading="lazy" />
+                <div>
+                  <strong>ESP8266</strong>
+                  <span>Wi-Fi telemetry nodes</span>
+                </div>
+              </div>
+              <div class="skill-badge-item">
+                <span class="skill-mono-icon">STM</span>
+                <div>
+                  <strong>STM32 &amp; Raspberry Pi 4</strong>
+                  <span>ARM Cortex-M &amp; Embedded Linux</span>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="skill-row">
-            <p class="skill-row-label">Tools &amp; Platforms</p>
-            <div class="logo-strip">
-              <div class="logo-item" title="Arduino IDE"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/arduino/arduino-plain-wordmark.svg" alt="Arduino IDE" /></div>
-              <div class="logo-item" title="EAGLE PCB"><img src="https://cdn.simpleicons.org/autodesk/0696D7" alt="EAGLE" /></div>
-              <div class="logo-item" title="Git"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" /></div>
-              <div class="logo-item" title="GitHub"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" /></div>
-              <div class="logo-item" title="AWS IoT"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg" alt="AWS IoT" /></div>
+
+          <div class="skill-domain-card reveal">
+            <div class="domain-header">
+              <span class="domain-index">03</span>
+              <h3>PCB CAD, Vision &amp; Cloud Tools</h3>
+            </div>
+            <div class="skill-items">
+              <div class="skill-badge-item">
+                <span class="skill-mono-icon">PCB</span>
+                <div>
+                  <strong>Autodesk EAGLE</strong>
+                  <span>Schematics, routing &amp; Gerbers</span>
+                </div>
+              </div>
+              <div class="skill-badge-item">
+                <span class="skill-mono-icon">CV</span>
+                <div>
+                  <strong>OpenCV &amp; YOLOv8</strong>
+                  <span>Multi-stage PCB &amp; pin inspection</span>
+                </div>
+              </div>
+              <div class="skill-badge-item">
+                <span class="skill-mono-icon">NX</span>
+                <div>
+                  <strong>ONNX Runtime</strong>
+                  <span>CPU inference on Raspberry Pi</span>
+                </div>
+              </div>
+              <div class="skill-badge-item">
+                <span class="skill-mono-icon">GIT</span>
+                <div>
+                  <strong>Git, GitHub &amp; AWS IoT</strong>
+                  <span>Version control &amp; cloud pipelines</span>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="skill-row skill-row--soft">
-            <p class="skill-row-label">Core &amp; Soft Skills</p>
-            <div class="soft-pills">
-              <span>Firmware</span><span>PCB Layout</span><span>Debugging</span>
-              <span>Sensor Interfacing</span><span>Leadership</span><span>Team Work</span><span>Problem Solving</span>
+
+          <div class="skill-domain-card reveal">
+            <div class="domain-header">
+              <span class="domain-index">04</span>
+              <h3>Buses, Electronics &amp; Leadership</h3>
+            </div>
+            <div class="protocol-tag-cloud">
+              <span class="proto-tag">UART</span>
+              <span class="proto-tag">I2C</span>
+              <span class="proto-tag">SPI</span>
+              <span class="proto-tag">PWM Control</span>
+              <span class="proto-tag">MQTT</span>
+              <span class="proto-tag">HC-05 Bluetooth</span>
+              <span class="proto-tag">H-Bridge (L293D / L298N)</span>
+              <span class="proto-tag">IR &amp; DHT11 Sensors</span>
+              <span class="proto-tag">Power Reg (7805DT)</span>
+              <span class="proto-tag">Firmware Debugging</span>
+              <span class="proto-tag">Team Leadership (MARC)</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="contact" class="section contact">
-      <div class="container reveal">
-        <div class="contact-panel">
-          <h2>Let’s Connect</h2>
-          <p>Open to internships, collaborations, and opportunities in Embedded Systems, IoT, Robotics, and Embedded Hardware Development.</p>
-          <div class="contact-actions">
-            <a class="btn btn-primary" href="mailto:anshumanmaurya1722@gmail.com">Email Me</a>
-            <a class="btn btn-ghost" href="https://www.linkedin.com/in/anshuman-maurya-b37000324/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a class="btn btn-ghost" href="https://github.com/Anshuman-718" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <!-- SECTION 05: WHERE TO CONTACT ME -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-code">05 // WHERE_TO_CONTACT_ME</span>
+            <h2 class="section-title">Let's Build Embedded Systems Together</h2>
+            <p class="section-desc">
+              Available for Embedded Systems, IoT, Robotics, and Edge Computer Vision internships, collaborations, and hardware engineering projects.
+            </p>
           </div>
+        </div>
+
+        <div class="contact-layout">
+          <div class="contact-channels reveal">
+            <div class="contact-intro-card">
+              <div class="availability-row">
+                <span class="status-led" aria-hidden="true"></span>
+                <span>Open to Internships &amp; Hardware Collaborations · IIIT Surat</span>
+              </div>
+              <p>
+                Prefer direct email or LinkedIn for internship opportunities, robotics collaborations with MARC Club, or feedback on my PCB &amp; OpenCV work.
+              </p>
+              <div class="quick-copy-row">
+                <button type="button" class="btn btn-primary btn-sm" id="copy-email-btn">
+                  Copy Email Address
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="copy-portfolio-btn">
+                  Copy Portfolio Link
+                </button>
+              </div>
+            </div>
+
+            <div class="channel-list">
+              <a href="mailto:anshumanmaurya1722@gmail.com" class="channel-card">
+                <span class="channel-icon" aria-hidden="true">@</span>
+                <span class="channel-info">
+                  <span class="channel-label">Direct Email</span>
+                  <span class="channel-value">anshumanmaurya1722@gmail.com</span>
+                </span>
+                <span class="channel-arrow" aria-hidden="true">↗</span>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/anshuman-maurya-b37000324/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="channel-card"
+              >
+                <span class="channel-icon" aria-hidden="true">in</span>
+                <span class="channel-info">
+                  <span class="channel-label">LinkedIn</span>
+                  <span class="channel-value">linkedin.com/in/anshuman-maurya-b37000324</span>
+                </span>
+                <span class="channel-arrow" aria-hidden="true">↗</span>
+              </a>
+
+              <a
+                href="https://github.com/Anshuman-718"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="channel-card"
+              >
+                <span class="channel-icon" aria-hidden="true">GH</span>
+                <span class="channel-info">
+                  <span class="channel-label">GitHub</span>
+                  <span class="channel-value">github.com/Anshuman-718</span>
+                </span>
+                <span class="channel-arrow" aria-hidden="true">↗</span>
+              </a>
+
+              <div class="channel-card channel-static">
+                <span class="channel-icon" aria-hidden="true">IIIT</span>
+                <span class="channel-info">
+                  <span class="channel-label">Campus &amp; Club Base</span>
+                  <span class="channel-value">IIIT Surat · MARC Robotics Club</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Instant mailto composer (100% static client-side convenience) -->
+          <form class="contact-composer reveal" id="contact-form">
+            <div class="composer-header">
+              <span class="topbar-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>QUICK_MESSAGE_DISPATCHER</span>
+            </div>
+            <div class="form-group">
+              <label for="msg-name">Your Name</label>
+              <input id="msg-name" name="name" type="text" placeholder="e.g. Recruiter / Hardware Lead" required />
+            </div>
+            <div class="form-group">
+              <label for="msg-subject">Topic / Role</label>
+              <input id="msg-subject" name="subject" type="text" placeholder="e.g. Embedded Systems Internship / MARC Collaboration" required />
+            </div>
+            <div class="form-group">
+              <label for="msg-body">Message</label>
+              <textarea id="msg-body" name="message" rows="4" placeholder="Share role details, hardware project idea, or interview availability..." required></textarea>
+            </div>
+            <div class="composer-actions">
+              <button type="submit" class="btn btn-primary">Open in Email Client ↗</button>
+              <button type="button" class="btn btn-ghost" id="copy-draft-btn">Copy Message Text</button>
+            </div>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="assets/profile-placeholder.svg" alt="" class="footer-avatar" width="48" height="48" />
-        <div>
-          <strong>Anshuman Maurya</strong>
-          <span>Embedded Systems · IIIT Surat</span>
-        </div>
+        <strong>Anshuman Maurya</strong> · Embedded Systems &amp; IoT Engineer · IIIT Surat
       </div>
       <div class="footer-links">
         <a href="#about">About</a>
+        <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
-        <a href="mailto:anshumanmaurya1722@gmail.com">Email</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
       </div>
-      <p class="footer-copy">© <span id="year"></span> All rights reserved.</p>
     </div>
   </footer>
 
-  <div class="project-modal" id="project-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-backdrop" data-close-modal></div>
-    <div class="modal-sheet">
-      <header class="modal-header">
-        <div><p class="modal-tag" id="modal-tag"></p><h2 id="modal-title"></h2></div>
-        <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
-      </header>
-      <div class="modal-body" id="modal-body"></div>
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div class="modal-backdrop" id="project-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Close project details">✕</button>
+      <div class="modal-scroll" id="modal-content"></div>
     </div>
   </div>
 
-  <template id="tpl-line-follower">
-    <p class="modal-desc">Designed and developed a custom T-shaped PCB for a line follower robot featuring an 8-channel IR sensor array, ATmega328-AU microcontroller, L293D motor driver, and optimized power distribution for precise autonomous navigation.</p>
-    <div class="gallery" data-gallery="line-follower">
-      <div class="gallery-main">
-        <button type="button" class="gallery-zoom" data-index="0"><img src="assets/LineFollower.png" alt="PCB layout" /></button>
-        <p class="gallery-caption">PCB layout — top layer routing</p>
-      </div>
-      <div class="gallery-thumbs">
-        <button type="button" class="thumb" data-index="0"><img src="assets/line-follower-schematic.png" data-full="assets/line-follower-schematic.png" data-caption="Full schematic design" alt="" /></button>
-        <button type="button" class="thumb active" data-index="1"><img src="assets/line-follower-layout.png" data-full="assets/line-follower-layout.png" data-caption="PCB layout — top layer routing" alt="" /></button>
-        <button type="button" class="thumb" data-index="2"><img src="assets/line-follower-board.png" data-full="assets/line-follower-board.png" data-caption="EAGLE board design — dual layer" alt="" /></button>
-        <button type="button" class="thumb" data-index="3"><img src="assets/line-follower-side.png" data-full="assets/line-follower-side.png" data-caption="Top copper layer" alt="" /></button>
-        <button type="button" class="thumb" data-index="4"><img src="assets/line-follower-bottom.png" data-full="assets/line-follower-bottom.png" data-caption="Bottom copper layer" alt="" /></button>
+  <!-- LIGHTBOX FOR ZOOMABLE HARDWARE & DETECTION IMAGES -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close zoomed image">✕</button>
+    <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label="Previous image">‹</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="Next image">›</button>
+  </div>
+
+  <!-- PROJECT MODAL TEMPLATES -->
+  <template id="tpl-opencv-pcb">
+    <div class="modal-header">
+      <div class="modal-kicker">Computer Vision · Edge AI · OpenCV + YOLOv8</div>
+      <h2 id="modal-title">PCB Detection &amp; Component Localization (OpenCV)</h2>
+      <p class="modal-lead">
+        An automated 3-stage optical inspection pipeline deployed via ONNX Runtime on Raspberry Pi 4 Model B to detect an L298N motor driver PCB, classify 10 component types, and localize individual IC leads and terminal contacts.
+      </p>
+      <div class="modal-ext-links">
+        <a
+          href="https://github.com/Anshuman-718/PCB-Detection-and-Localization"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-sm btn-primary"
+        >
+          View Source &amp; ONNX Models on GitHub ↗
+        </a>
       </div>
     </div>
-    <ul class="modal-points">
-      <li>Designed a custom T-shaped PCB for a high-speed line follower robot using EAGLE PCB design software.</li>
-      <li>Integrated a 16 MHz ATmega328-AU microcontroller with programming header for efficient control and easy firmware uploading.</li>
-      <li>Implemented 8× TCRT5000 IR sensor array in an arc configuration for accurate line detection and improved path tracking.</li>
-      <li>Developed a 12V motor control system using the L293D H-bridge driver for bidirectional DC motor operation.</li>
-      <li>Created dedicated power regulation and protection circuitry to ensure stable voltage distribution across components.</li>
-      <li>Designed dual-layer PCB routing with optimized component placement to reduce wiring complexity and improve compactness.</li>
-      <li>Included Arduino Nano footprint for rapid prototyping, testing, and future scalability of robot control algorithms.</li>
-      <li>Focused on efficient sensor positioning and hardware integration to improve line-following precision and robot stability.</li>
-    </ul>
+
+    <!-- VIDEO DEMO SECTION -->
+    <section class="modal-video-section" id="modal-video-anchor" aria-label="OpenCV Project Demo Video">
+      <div class="modal-section-heading">
+        <h3>Project Demo Video (OpenCV Inspection)</h3>
+        <span class="video-status-pill" id="opencv-video-status">assets/opencv-pcb-detection.mp4</span>
+      </div>
+      <div class="video-player-card">
+        <video
+          id="opencv-demo-video"
+          class="project-video"
+          controls
+          playsinline
+          preload="metadata"
+          poster="./assets/opencv-pcb-combined.jpg"
+        >
+          <source src="./assets/opencv-pcb-detection.mp4" type="video/mp4" />
+        </video>
+        <div class="video-fallback-overlay" id="opencv-video-fallback" hidden>
+          <div class="fallback-inner">
+            <span class="badge badge-amber">Video File Slot Ready</span>
+            <h4>Drop Your OpenCV Demo Video Here</h4>
+            <p>
+              Save your recorded OpenCV demo video as <code>assets/opencv-pcb-detection.mp4</code> in the project folder to stream it automatically on load — or preview any local <code>.mp4</code> / <code>.webm</code> file right now below:
+            </p>
+            <label class="btn btn-sm btn-primary file-picker-btn">
+              <input type="file" id="opencv-local-video-input" accept="video/mp4,video/webm,video/*" hidden />
+              Select Local Demo Video (.mp4)
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIPELINE GALLERY -->
+    <section class="modal-gallery-section" aria-label="OpenCV 3-Stage Detection Outputs">
+      <div class="modal-section-heading">
+        <h3>3-Stage Inspection Pipeline Captures</h3>
+        <span class="gallery-hint">Click main image to zoom</span>
+      </div>
+      <div class="gallery-stage">
+        <img
+          src="./assets/opencv-pcb-combined.jpg"
+          alt="Combined YOLOv8 and OpenCV detection overlay on L298N PCB"
+          class="gallery-main js-zoomable"
+          data-caption="Stage 3 Combined Result — Board (0.86), 27 Components &amp; 37 Pins/Contacts"
+        />
+      </div>
+      <div class="gallery-thumbs">
+        <button type="button" class="thumb-btn active" data-src="./assets/opencv-pcb-combined.jpg" data-caption="Combined Output — Board, 27 Components &amp; 37 Pin Contacts">
+          <img src="./assets/opencv-pcb-combined.jpg" alt="Combined overlay thumbnail" loading="lazy" />
+          <span>Combined</span>
+        </button>
+        <button type="button" class="thumb-btn" data-src="./assets/opencv-pcb-input.jpg" data-caption="Raw Input Photo — L298N Motor Driver Board">
+          <img src="./assets/opencv-pcb-input.jpg" alt="Raw PCB photo thumbnail" loading="lazy" />
+          <span>Raw Input</span>
+        </button>
+        <button type="button" class="thumb-btn" data-src="./assets/opencv-pcb-board.jpg" data-caption="Stage 1 — Board Detector Model (L298N Confidence: 0.86, 555 ms)">
+          <img src="./assets/opencv-pcb-board.jpg" alt="Board detector bounding box thumbnail" loading="lazy" />
+          <span>Stage 1: Board</span>
+        </button>
+        <button type="button" class="thumb-btn" data-src="./assets/opencv-pcb-components.jpg" data-caption="Stage 2 — 10-Class Component Detector (27 Detected Components, 560 ms)">
+          <img src="./assets/opencv-pcb-components.jpg" alt="Component detection bounding boxes thumbnail" loading="lazy" />
+          <span>Stage 2: Parts</span>
+        </button>
+        <button type="button" class="thumb-btn" data-src="./assets/opencv-pcb-pins.jpg" data-caption="Stage 3 — High-Resolution Pin Localization (37 Contacts at imgsz=800, 804 ms)">
+          <img src="./assets/opencv-pcb-pins.jpg" alt="Pin contact localization thumbnail" loading="lazy" />
+          <span>Stage 3: Pins</span>
+        </button>
+        <button type="button" class="thumb-btn" data-src="./assets/opencv-pcb-crop.jpg" data-caption="Isolated L298N Region of Interest (ROI) Crop Before Component Pass">
+          <img src="./assets/opencv-pcb-crop.jpg" alt="Cropped PCB ROI thumbnail" loading="lazy" />
+          <span>ROI Crop</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="modal-specs-grid">
+      <div class="spec-panel">
+        <h4>Architecture Highlights</h4>
+        <ul>
+          <li><strong>Stage 1 (Board ROI):</strong> <code>board_detector.onnx</code> (<code>imgsz=640</code>, conf 0.25) localizes the L298N module cleanly against workbench backgrounds.</li>
+          <li><strong>Stage 2 (Component Audit):</strong> <code>component_detector.onnx</code> verifies expected counts across 10 classes (capacitors, diodes, driver IC, heatsink, jumper, LED, resistors, terminal blocks, regulator, headers).</li>
+          <li><strong>Stage 3 (Pin Localization):</strong> <code>pin_localization.onnx</code> (<code>imgsz=800</code>, conf 0.20) maps fine terminal contacts and component solder leads.</li>
+          <li><strong>Edge Deployment:</strong> Packaged specifically for headless CPU inference on Raspberry Pi 4 Model B using Python + OpenCV + ONNX Runtime.</li>
+        </ul>
+      </div>
+      <div class="spec-panel">
+        <h4>Inspection Report Telemetry</h4>
+        <dl class="modal-kv">
+          <div><dt>Target Edge Device</dt><dd>Raspberry Pi 4 Model B</dd></div>
+          <div><dt>Models Export</dt><dd>3× YOLOv8 → ONNX</dd></div>
+          <div><dt>Sample Board Conf.</dt><dd>0.86 (L298N)</dd></div>
+          <div><dt>Detected Parts / Pins</dt><dd>27 Components · 37 Contacts</dd></div>
+          <div><dt>Stage Timings</dt><dd>555 ms / 560 ms / 804 ms</dd></div>
+        </dl>
+      </div>
+    </div>
+  </template>
+
+  <template id="tpl-line-follower">
+    <div class="modal-header">
+      <div class="modal-kicker">Custom Hardware · Autodesk EAGLE · Autonomous Bot</div>
+      <h2 id="modal-title">Line Follower Robot PCB</h2>
+      <p class="modal-lead">
+        A custom-routed dual-layer PCB integrating sensing, microcontroller logic, and high-current motor driving directly onto the robot chassis to eliminate fragile breadboard wiring.
+      </p>
+    </div>
+
+    <section class="modal-gallery-section">
+      <div class="modal-section-heading">
+        <h3>Hardware Photos, Schematic &amp; PCB Layers</h3>
+        <span class="gallery-hint">Click main image to zoom</span>
+      </div>
+      <div class="gallery-stage">
+        <img
+          src="./assets/LineFollower.png"
+          alt="Assembled Line Follower Robot PCB photo"
+          class="gallery-main js-zoomable"
+          data-caption="Assembled Line Follower Robot on Custom T-Shaped PCB"
+        />
+      </div>
+      <div class="gallery-thumbs">
+        <button type="button" class="thumb-btn active" data-src="./assets/LineFollower.png" data-caption="Assembled Dual-Layer Line Follower Robot">
+          <img src="./assets/LineFollower.png" alt="Robot hardware view" loading="lazy" />
+          <span>Assembled Bot</span>
+        </button>
+        <button type="button" class="thumb-btn" data-src="./assets/line-follower-schematic.png" data-caption="Complete EAGLE Schematic — ATmega328-AU, L293D &amp; 8× TCRT5000 Array">
+          <img src="./assets/line-follower-schematic.png" alt="EAGLE Schematic" loading="lazy" />
+          <span>Schematic</span>
+        </button>
+        <button type="button" class="thumb-btn" data-src="./assets/line-follower-layout.png" data-caption="Top &amp; Bottom Copper Trace Routing in EAGLE">
+          <img src="./assets/line-follower-layout.png" alt="PCB Trace Layout" loading="lazy" />
+          <span>Trace Layout</span>
+        </button>
+        <button type="button" class="thumb-btn" data-src="./assets/line-follower-board.png" data-caption="Fabricated T-Shaped Sensor &amp; Control PCB">
+          <img src="./assets/line-follower-board.png" alt="Bare PCB render" loading="lazy" />
+          <span>PCB Board</span>
+        </button>
+        <button type="button" class="thumb-btn" data-src="./assets/line-follower-top.png" data-caption="Top Solder Mask &amp; Silkscreen Inspection">
+          <img src="./assets/line-follower-top.png" alt="Top copper view" loading="lazy" />
+          <span>Top Mask</span>
+        </button>
+        <button type="button" class="thumb-btn" data-src="./assets/line-follower-side.png" data-caption="Board Edge Profile &amp; Component Clearance">
+          <img src="./assets/line-follower-side.png" alt="Side profile" loading="lazy" />
+          <span>Side Profile</span>
+        </button>
+        <button type="button" class="thumb-btn" data-src="./assets/line-follower-bottom.png" data-caption="Bottom Ground Plane &amp; Return Traces">
+          <img src="./assets/line-follower-bottom.png" alt="Bottom layer" loading="lazy" />
+          <span>Bottom Layer</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="modal-specs-grid">
+      <div class="spec-panel">
+        <h4>Engineering Details</h4>
+        <ul>
+          <li><strong>8-Channel Curved Array:</strong> Eight TCRT5000 optical IR sensors routed in a curved arc for smooth PID line tracking at high cornering speeds.</li>
+          <li><strong>Integrated MCU Core:</strong> Supports both embedded 16 MHz ATmega328-AU and plug-in Arduino Nano sockets with dedicated 10 µF decoupling.</li>
+          <li><strong>Motor &amp; Power Stage:</strong> L293D dual H-bridge drives 12V DC motors alongside an SS14 Schottky diode and 7805DT linear 5V regulator.</li>
+        </ul>
+      </div>
+      <div class="spec-panel">
+        <h4>Bill of Core Subsystems</h4>
+        <dl class="modal-kv">
+          <div><dt>MCU Architecture</dt><dd>ATmega328-AU (16 MHz)</dd></div>
+          <div><dt>Line Sensors</dt><dd>8× TCRT5000 IR Reflective</dd></div>
+          <div><dt>Motor Driver</dt><dd>L293D Dual H-Bridge (12V)</dd></div>
+          <div><dt>Power Integrity</dt><dd>7805DT 5V + SS14 Reverse Prot.</dd></div>
+          <div><dt>CAD Suite</dt><dd>Autodesk EAGLE (2-Layer)</dd></div>
+        </dl>
+      </div>
+    </div>
+  </template>
+
+  <template id="tpl-smart-home">
+    <div class="modal-header">
+      <div class="modal-kicker">IoT Hardware · Multi-Node Arduino · Embedded C</div>
+      <h2 id="modal-title">Smart Home Automation System</h2>
+      <p class="modal-lead">
+        A multi-controller embedded automation testbed combining Bluetooth command switching, automated servo gate actuation, IR room occupancy control, and environmental telemetry.
+      </p>
+      <div class="modal-ext-links">
+        <a
+          href="https://github.com/Anshuman-718/SmartHomeAutomation"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-sm btn-primary"
+        >
+          View Source Repository on GitHub ↗
+        </a>
+      </div>
+    </div>
+
+    <section class="modal-video-section" id="modal-video-anchor" aria-label="Smart Home Automation Demo Video">
+      <div class="modal-section-heading">
+        <h3>Hardware Demonstration Video</h3>
+        <span class="video-status-pill">assets/smart-home-automation.mp4</span>
+      </div>
+      <div class="video-player-card">
+        <video
+          class="project-video"
+          controls
+          playsinline
+          preload="metadata"
+          poster="./assets/SmartHome.png"
+        >
+          <source src="./assets/smart-home-automation.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </section>
+
+    <section class="modal-gallery-section">
+      <div class="modal-section-heading">
+        <h3>System Diagram &amp; Physical Prototype</h3>
+        <span class="gallery-hint">Click main image to zoom</span>
+      </div>
+      <div class="gallery-stage">
+        <img
+          src="./assets/SmartHome.png"
+          alt="Smart Home Automation system overview and mobile interface"
+          class="gallery-main js-zoomable"
+          data-caption="Smart Home Control Interface &amp; Actuator Architecture"
+        />
+      </div>
+      <div class="gallery-thumbs">
+        <button type="button" class="thumb-btn active" data-src="./assets/SmartHome.png" data-caption="Smart Home Control Architecture &amp; App UI">
+          <img src="./assets/SmartHome.png" alt="Smart home interface" loading="lazy" />
+          <span>System UI</span>
+        </button>
+        <button type="button" class="thumb-btn" data-src="./assets/SmartHomeAutomation.png" data-caption="Full Scaled Physical Model with Relays, LCD, DHT11, Fan &amp; IR Sensors">
+          <img src="./assets/SmartHomeAutomation.png" alt="Physical cardboard smart house testbed" loading="lazy" />
+          <span>Testbed Rig</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="modal-specs-grid">
+      <div class="spec-panel">
+        <h4>Key Subsystems</h4>
+        <ul>
+          <li><strong>Node 1 (Climate &amp; Display):</strong> DHT11 temperature/humidity sensing with live LCD status readout and cooling fan actuation.</li>
+          <li><strong>Node 2 (Wireless Relay Bus):</strong> HC-05 Bluetooth SPP module handling mobile app room lighting and appliance switching commands.</li>
+          <li><strong>Node 3 (Entry Automation):</strong> IR proximity sensors triggering automated servo door locks and adaptive lighting.</li>
+        </ul>
+      </div>
+      <div class="spec-panel">
+        <h4>Hardware Specifications</h4>
+        <dl class="modal-kv">
+          <div><dt>Controllers</dt><dd>3× Arduino UNO</dd></div>
+          <div><dt>Wireless Link</dt><dd>HC-05 Bluetooth UART</dd></div>
+          <div><dt>Sensors</dt><dd>DHT11 + IR Obstacle Modules</dd></div>
+          <div><dt>Actuation</dt><dd>Servo Motor, Relays, Fan &amp; LEDs</dd></div>
+        </dl>
+      </div>
+    </div>
   </template>
 
   <template id="tpl-arduino-pcb">
-    <p class="modal-desc">Designed and developed an Arduino UNO–style custom PCB based on the ATmega328-AU microcontroller, integrating motor control, display interfacing, RGB indication, and stable power regulation for embedded system prototyping.</p>
-    <div class="gallery" data-gallery="arduino-pcb">
-      <div class="gallery-main">
-        <button type="button" class="gallery-zoom" data-index="0"><img src="assets/arduino-pcb-layout.png" alt="PCB layout" /></button>
-        <p class="gallery-caption">Full PCB layout — top &amp; bottom layers</p>
+    <div class="modal-header">
+      <div class="modal-kicker">Custom PCB Design · Autodesk EAGLE · Embedded Controller</div>
+      <h2 id="modal-title">Arduino UNO–Style Controller PCB</h2>
+      <p class="modal-lead">
+        Custom general-purpose ATmega328-AU development and robotics shield board featuring integrated dual motor driving, hex/7-segment feedback, and ISP bootloader programming.
+      </p>
+    </div>
+
+    <section class="modal-gallery-section">
+      <div class="modal-section-heading">
+        <h3>Schematics, Routing &amp; Manufacturing Files</h3>
+        <span class="gallery-hint">Click main image to zoom</span>
+      </div>
+      <div class="gallery-stage">
+        <img
+          src="./assets/arduino-pcb-layout.png"
+          alt="Arduino UNO-Style Controller PCB layout"
+          class="gallery-main js-zoomable"
+          data-caption="Dual-Layer EAGLE PCB Layout — Arduino UNO–Style Controller"
+        />
       </div>
       <div class="gallery-thumbs">
-        <button type="button" class="thumb" data-index="0"><img src="assets/arduino-schematic.png" data-full="assets/arduino-schematic.png" data-caption="Full schematic design" alt="" /></button>
-        <button type="button" class="thumb active" data-index="1"><img src="assets/arduino-pcb-layout.png" data-full="assets/arduino-pcb-layout.png" data-caption="Full PCB layout" alt="" /></button>
-        <button type="button" class="thumb" data-index="2"><img src="assets/arduino-pcb-top.png" data-full="assets/arduino-pcb-top.png" data-caption="Top layer 3D render" alt="" /></button>
-        <button type="button" class="thumb" data-index="3"><img src="assets/arduino-top-layer.png" data-full="assets/arduino-top-layer.png" data-caption="Top copper layer" alt="" /></button>
-        <button type="button" class="thumb" data-index="4"><img src="assets/arduino-bottom-layer.png" data-full="assets/arduino-bottom-layer.png" data-caption="Bottom copper layer" alt="" /></button>
-        <button type="button" class="thumb" data-index="5"><img src="assets/arduino-drills.png" data-full="assets/arduino-drills.png" data-caption="Drill layer" alt="" /></button>
+        <button type="button" class="thumb-btn active" data-src="./assets/arduino-pcb-layout.png" data-caption="Complete PCB Routing &amp; Component Placement">
+          <img src="./assets/arduino-pcb-layout.png" alt="PCB Layout" loading="lazy" />
+          <span>PCB Layout</span>
+        </button>
+        <button type="button" class="thumb-btn" data-src="./assets/arduino-schematic.png" data-caption="Full Schematic — ATmega328-AU, L293D, CD4511BE &amp; Power Stage">
+          <img src="./assets/arduino-schematic.png" alt="Schematic" loading="lazy" />
+          <span>Schematic</span>
+        </button>
+        <button type="button" class="thumb-btn" data-src="./assets/arduino-pcb-top.png" data-caption="3D Top Silkscreen &amp; Package Render">
+          <img src="./assets/arduino-pcb-top.png" alt="Top render" loading="lazy" />
+          <span>3D Top</span>
+        </button>
+        <button type="button" class="thumb-btn" data-src="./assets/arduino-top-layer.png" data-caption="Top Signal Copper CAM Layer">
+          <img src="./assets/arduino-top-layer.png" alt="Top copper" loading="lazy" />
+          <span>Top Copper</span>
+        </button>
+        <button type="button" class="thumb-btn" data-src="./assets/arduino-bottom-layer.png" data-caption="Bottom Ground Copper CAM Layer">
+          <img src="./assets/arduino-bottom-layer.png" alt="Bottom copper" loading="lazy" />
+          <span>Bottom Copper</span>
+        </button>
+        <button type="button" class="thumb-btn" data-src="./assets/arduino-drills.png" data-caption="NC Drill Hit Map for Header &amp; Through-Hole Pins">
+          <img src="./assets/arduino-drills.png" alt="Drill hits" loading="lazy" />
+          <span>Drill File</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="modal-specs-grid">
+      <div class="spec-panel">
+        <h4>Design Decisions</h4>
+        <ul>
+          <li><strong>Onboard L293D H-Bridge:</strong> Eliminates separate motor driver shields with header pins wired directly to PWM/GPIO pins.</li>
+          <li><strong>CD4511BE + 7-Segment:</strong> Dedicated BCD-to-7-segment decoder provides fast numeric debug readouts without wasting CPU cycles.</li>
+          <li><strong>Protected Supply:</strong> SS14 reverse polarity protection diode paired with 7805DT linear 5V regulator and status RGB LED.</li>
+        </ul>
+      </div>
+      <div class="spec-panel">
+        <h4>Board Specifications</h4>
+        <dl class="modal-kv">
+          <div><dt>Microcontroller</dt><dd>ATmega328-AU + 16 MHz Xtal</dd></div>
+          <div><dt>Programming</dt><dd>6-Pin ISP Header</dd></div>
+          <div><dt>Display Logic</dt><dd>CD4511BE + 7-Segment LED</dd></div>
+          <div><dt>Motor Stage</dt><dd>L293D Dual Channel Driver</dd></div>
+        </dl>
       </div>
     </div>
-    <ul class="modal-points">
-      <li>Designed a custom Arduino UNO–style PCB using EAGLE, centered around the 16 MHz ATmega328-AU microcontroller.</li>
-      <li>Integrated an ISP programming header for direct firmware uploading and efficient embedded development.</li>
-      <li>Implemented dual DC motor control using the L293D H-bridge driver for bidirectional motor operation.</li>
-      <li>Interfaced a seven-segment display using the CD4511 decoder IC for numeric output and status visualization.</li>
-      <li>Added an RGB LED status indicator for system feedback, debugging, and operational monitoring.</li>
-      <li>Designed a regulated 5V power supply using the 7805 voltage regulator with reverse-polarity protection from 12V input.</li>
-      <li>Optimized PCB component placement and routing for a compact, reliable, and easy-to-manufacture design.</li>
-      <li>Built as a versatile embedded controller board for robotics, motor control, and microcontroller-based applications.</li>
-    </ul>
   </template>
 
-<template id="tpl-smart-home">
-
-  <p class="modal-desc">
-    Developed a <strong>multi-node embedded smart home automation system</strong> using 
-    3 Arduino UNO boards integrated with an HC-05 Bluetooth communication module.
-    The system follows a distributed control architecture where each node handles 
-    specific automation tasks for improved modularity and scalability.
-  </p>
-
-  <!-- SMART HOME IMAGE -->
-  <div class="smart-home-image-wrapper">
-    <img 
-      src="assets/SmartHomeAutomation.png"
-      alt="Smart Home Automation"
-      class="smart-home-image zoomable-image"
-    >
-  </div>
-
-  <!-- VIDEO LINK BUTTON -->
-  <div class="video-link-wrapper">
-    <a
-      href="https://anshuman-718.github.io/portfolio.github.io/assets/smart-home-automation.mp4"
-      target="_blank"
-      class="video-link-btn"
-    >
-      ▶ Watch System Demo
-    </a>
-  </div>
-
-  <ul class="modal-points">
-    <li>Designed a distributed embedded system using 3 Arduino UNO boards for independent and coordinated device control.</li>
-    
-    <li>Implemented HC-05 Bluetooth-based wireless communication enabling remote command execution and inter-node data exchange.</li>
-    
-    <li>Developed servo motor control modules for automated mechanical operations such as switching and actuation.</li>
-    
-    <li>Integrated IR sensors for real-time motion and object detection to enable intelligent automation responses.</li>
-    
-    <li>Implemented environmental monitoring using DHT11 sensor for temperature and humidity-based decision making.</li>
-    
-    <li>Designed adaptive LED control logic based on ambient environmental conditions for energy-efficient operation.</li>
-    
-    <li>Programmed embedded firmware in C/C++ for real-time sensor processing, event handling, and automation logic execution.</li>
-  </ul>
-
-  <a class="btn btn-primary modal-link"
-     href="https://github.com/Anshuman-718/SmartHomeAutomation"
-     target="_blank"
-     rel="noopener noreferrer">
-     View on GitHub
-  </a>
-
-</template>
   <template id="tpl-cozmoclench">
+    <div class="modal-header">
+      <div class="modal-kicker">Competition Robotics · IIT Bombay Techfest (IIT Gandhinagar)</div>
+      <h2 id="modal-title">CozmoClench Pick-and-Place Robot</h2>
+      <p class="modal-lead">
+        A rugged competition robot engineered for obstacle traversal and precision object grasping using high-torque DC geared drive and a custom handheld wired switch controller.
+      </p>
+    </div>
 
-  <p class="modal-desc">
-    Designed and built a competition robot for the IIT Bombay Techfest event organized at IIT Gandhinagar, featuring a mechanical gripper mechanism for precise pick-and-place operations and object manipulation.
-  </p>
+    <section class="modal-gallery-section">
+      <div class="modal-section-heading">
+        <h3>CAD Visualization &amp; Competition Hardware</h3>
+        <span class="gallery-hint">Click main image to zoom</span>
+      </div>
+      <div class="gallery-stage">
+        <img
+          src="./assets/Cozmoclench.jpg"
+          alt="Actual built CozmoClench robot chassis and wired controller box"
+          class="gallery-main js-zoomable"
+          data-caption="Competition Build — CozmoClench Wired Robot &amp; Switch Controller Box"
+        />
+      </div>
+      <div class="gallery-thumbs">
+        <button type="button" class="thumb-btn active" data-src="./assets/Cozmoclench.jpg" data-caption="Physical Competition Chassis &amp; Handheld Switch Controller">
+          <img src="./assets/Cozmoclench.jpg" alt="Competition build photo" loading="lazy" />
+          <span>Hardware Build</span>
+        </button>
+        <button type="button" class="thumb-btn" data-src="./assets/RobotPick.png" data-caption="3D Concept &amp; Gripper Geometry Render">
+          <img src="./assets/RobotPick.png" alt="3D Gripper concept" loading="lazy" />
+          <span>Gripper CAD</span>
+        </button>
+      </div>
+    </section>
 
-  <!-- ROBOT IMAGE -->
-  <div class="cozmo-image-wrapper">
-<img 
-  src="assets/Cozmoclench.jpg"
-  alt="CozmoClench Robot"
-  class="cozmo-image zoomable-image"
->
-  </div>
+    <div class="modal-specs-grid">
+      <div class="spec-panel">
+        <h4>Competition Engineering</h4>
+        <ul>
+          <li><strong>Precision Clamping:</strong> Dual-jaw actuated gripper designed to grip and transport varied arena payloads cleanly across inclines.</li>
+          <li><strong>Tactile Wired Control Box:</strong> Engineered DPDT/rocker switch harness for zero-latency differential drive and gripper lift coordination under competition pressure.</li>
+        </ul>
+      </div>
+      <div class="spec-panel">
+        <h4>Event &amp; Hardware Details</h4>
+        <dl class="modal-kv">
+          <div><dt>Competition</dt><dd>CozmoClench (IIT Bombay Techfest)</dd></div>
+          <div><dt>Venue</dt><dd>IIT Gandhinagar Zonal</dd></div>
+          <div><dt>Drive System</dt><dd>4-Wheel Geared DC Chassis</dd></div>
+          <div><dt>Control Interface</dt><dd>Wired DPDT Controller Console</dd></div>
+        </dl>
+      </div>
+    </div>
+  </template>
 
-  <ul class="modal-points">
-    <li>Designed and built a wired robotic system with a mechanical gripper mechanism.</li>
-    <li>Achieved controlled pick-and-place operations through precise motor actuation.</li>
-    <li>Competition-focused design for IIT Bombay Techfest at IIT Gandhinagar.</li>
-  </ul>
-
-</template>
-
-  <div class="lightbox" id="lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true">
-    <button class="lightbox-close" type="button" aria-label="Close">&times;</button>
-    <button class="lightbox-prev" type="button" aria-label="Previous">‹</button>
-    <button class="lightbox-next" type="button" aria-label="Next">›</button>
-    <figure><img src="" alt="" id="lightbox-img" /><figcaption id="lightbox-cap"></figcaption></figure>
-  </div>
-
-  <script src="script.js"></script>
+  <script src="./script.js"></script>
 </body>
 </html>
